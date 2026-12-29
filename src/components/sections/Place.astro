@@ -22,8 +22,8 @@ import { residents } from "../../data/residents";
       </figure>
 
       {residents.map((r, i) => (
-        <article class:list={["cell", "resident", i ? "f" : "e"]}>
-          <h3>{r.name}</h3>
+        <article class:list={["cell", "resident", r.brand, i ? "f" : "e"]}>
+          <h3><img src={r.logo.src} width={r.logo.width} height={r.logo.height} alt={r.name} loading="lazy" /></h3>
           <p>{r.about}</p>
           <a href={r.href}>{r.link}</a>
         </article>
@@ -131,8 +131,34 @@ import { residents } from "../../data/residents";
     font-size: var(--text-xl);
   }
 
-  .resident {
-    background: var(--surface);
+  .resident h3 {
+    margin-bottom: 14px;
+  }
+
+  .resident img {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+  }
+
+  /* Each business keeps its own colors */
+  .scrappy-hat {
+    background: #1e4532;
+    color: #f1ece1;
+  }
+
+  .scrappy-hat img {
+    max-width: 200px;
+  }
+
+  .marigold {
+    background: #f5ebe4;
+    color: #3a2e28;
+  }
+
+  .resident a {
+    color: inherit;
   }
 
   .resident a,
