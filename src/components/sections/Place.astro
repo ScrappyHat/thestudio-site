@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import storefront from "../../assets/storefront.jpg";
 import inside from "../../assets/inside.jpg";
-import corner from "../../assets/corner.jpg";
+import seat from "../../assets/seat.jpg";
 import chairs from "../../assets/chairs.jpg";
 import mug from "../../assets/mug.jpg";
 import { residents } from "../../data/residents";
@@ -36,7 +36,7 @@ import { residents } from "../../data/residents";
       </div>
 
       <figure class="cell photo c">
-        <Image src={corner} alt="A corner with two big paintings, one in teal, pink and yellow and one deep red, with a pink bench between them." widths={[800, 1200, 1800]} sizes="(min-width: 900px) 60vw, 165vw" />
+        <Image src={seat} alt="An open chair at the long wood table, with a mug, a blank notebook and a laptop on it, and a big pink painting by the front windows." widths={[420, 800, 1200, 1800]} sizes="(min-width: 900px) 34vw, 92vw" />
       </figure>
 
       <figure class="cell photo k">
@@ -104,11 +104,11 @@ import { residents } from "../../data/residents";
   }
 
   .c {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
   }
 
   .c :global(img) {
-    object-position: 53% 50%;
+    object-position: 50% 12%;
   }
 
   .k {
