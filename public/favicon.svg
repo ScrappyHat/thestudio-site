@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#F6F4EF"/>
-  <text x="16" y="14" text-anchor="middle" font-family="Garamond, Georgia, serif" font-size="12" font-weight="500" fill="#111111">T</text>
-  <line x1="9" y1="16" x2="23" y2="16" stroke="#C56A45" stroke-width="1"/>
-  <text x="16" y="26" text-anchor="middle" font-family="Garamond, Georgia, serif" font-size="12" font-weight="500" fill="#111111">S</text>
+  <g stroke="#1c2622" stroke-width="2" stroke-linejoin="round">
+    <rect x="1" y="1" width="30" height="30" rx="5" fill="#a9bab1"/>
+    <path d="M9 5h14v26H9z" fill="#7d1c30"/>
+    <path d="M12.500 8.500h7v11h-7z" fill="#cfe3e4"/>
+  </g>
+  <circle cx="20.500" cy="23" r="1.300" fill="#ffd98a"/>
 </svg>

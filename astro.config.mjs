@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 
 export default defineConfig({
-  site: import.meta.env.PUBLIC_SITE_URL || "https://example.com",
+  site: import.meta.env.PUBLIC_SITE_URL || "https://thestudiowalnuthills.com",
   output: "static",
   adapter: vercel(),
   integrations: [react(), sitemap()],

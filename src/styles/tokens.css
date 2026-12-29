@@ -1,137 +1,85 @@
 /*
- * DESIGN TOKENS — The Studio
+ * DESIGN TOKENS: The Studio
  *
- * Palette per 2026-04-24 design guide: ink, warm white, clay, olive, taupe.
- * Typography: EB Garamond display + Inter body + JetBrains Mono meta.
+ * Colors come from the building: sage trim, oxblood door, brick,
+ * black and white entry tile, and the prints in the front window.
  */
 
 :root {
   /* === BRAND COLORS === */
-  --ink: #111111;
-  --warm-white: #F6F4EF;
-  --clay: #C56A45;
-  --clay-dark: #A85830;
-  --olive: #55614A;
-  --olive-dark: #404A38;
-  --taupe: #BE8376;
+  --brand-primary: #56685f;
+  --brand-primary-light: #a9bab1;
+  --brand-primary-card: #8fa39a;
+  --brand-primary-pale: #d5dfd9;
 
-  /* Semantic aliases for existing component refs */
-  --brand-primary: var(--olive);
-  --brand-primary-light: #66735A;
-  --brand-primary-card: var(--olive);
-  --brand-primary-pale: #E5E7E1;
+  --brand-accent: #7d1c30;
+  --brand-accent-light: #a93348;
+  --brand-accent-dark: #571020;
 
-  --brand-accent: var(--clay);
-  --brand-accent-light: #D27A57;
-  --brand-accent-dark: var(--clay-dark);
+  --brick: #93402f;
+  --brick-dark: #7f3426;
+
+  /* The prints in the window */
+  --print-green: #86c440;
+  --print-pink: #e2557f;
+  --print-orange: #ee8f45;
+  --print-teal: #3fabc0;
 
   /* === SURFACES === */
-  --bg: var(--warm-white);
-  --bg-warm: #EFEBE1;
-  --bg-aged: #E8E3D6;
-  --cream: #FBF9F3;
-  --bg-dark: var(--ink);
+  --bg: #edf1ee;
+  --surface: #ffffff;
+  --glass: #cfe3e4;
+  --sidewalk: #cdcdc6;
+  --lamp: #ffd98a;
 
   /* === TEXT === */
-  --text: var(--ink);
-  --text-soft: #3A3531;
-  --text-muted: #6B6259;
-  --text-faint: #A39889;
-  --text-inv: var(--warm-white);
-  --text-inv-soft: rgba(246, 244, 239, 0.78);
-  --text-inv-muted: rgba(246, 244, 239, 0.55);
+  --text: #1c2622;
+  --text-soft: #3d4944;
+  --text-inv: #ffffff;
 
-  /* === BORDERS === */
-  --border: rgba(17, 17, 17, 0.08);
-  --border-soft: rgba(17, 17, 17, 0.12);
-  --border-strong: rgba(17, 17, 17, 0.22);
-  --border-inv: rgba(246, 244, 239, 0.18);
+  /* === LINE === */
+  --line: 3px solid var(--text);
 
   /* === FONTS === */
-  --font-display: "EB Garamond", "Garamond", "Iowan Old Style", Georgia, serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --font-display: "Sansita", "Trebuchet MS", sans-serif;
+  --font-body: "Karla", system-ui, -apple-system, sans-serif;
 
-  /* === TYPOGRAPHY SCALE (fluid) === */
-  --text-2xs: 10px;
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-lg: 18px;
-  --text-xl: clamp(20px, 2vw, 24px);
-  --text-2xl: clamp(24px, 3vw, 32px);
-  --text-3xl: clamp(28px, 4vw, 40px);
-  --text-4xl: clamp(36px, 5vw, 52px);
-  --text-5xl: clamp(48px, 7vw, 72px);
-  --text-6xl: clamp(60px, 9vw, 96px);
-  --text-7xl: clamp(72px, 12vw, 144px);
+  /* === TYPE SCALE (fluid) === */
+  --text-sm: 16px;
+  --text-base: 18px;
+  --text-lg: clamp(19px, 1.6vw, 22px);
+  --text-xl: clamp(24px, 2.3vw, 31px);
+  --text-2xl: clamp(34px, 4.4vw, 58px);
+  --text-3xl: clamp(41px, 5.3vw, 76px);
 
-  /* === SPACING (4px base) === */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-32: 128px;
-
-  /* === BORDER RADIUS === */
-  --r-sm: 2px;
-  --r-md: 4px;
-  --r-lg: 6px;
-  --r-xl: 10px;
-  --r-full: 9999px;
-
-  /* === SHADOWS === */
-  --shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.06), 0 1px 2px rgba(17, 17, 17, 0.04);
-  --shadow-md: 0 4px 12px rgba(17, 17, 17, 0.08), 0 2px 4px rgba(17, 17, 17, 0.05);
-  --shadow-lg: 0 12px 32px rgba(17, 17, 17, 0.12), 0 4px 8px rgba(17, 17, 17, 0.06);
-
-  /* === NAV === */
-  --nav-height: 72px;
+  /* === LAYOUT === */
+  --gutter: clamp(20px, 5vw, 72px);
+  --section: clamp(64px, 9vw, 128px);
 
   /* === MOTION === */
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 150ms;
-  --dur-base: 250ms;
-  --dur-slow: 400ms;
+  --dur-slow: 600ms;
 }
 
 /* === FONT FACES === */
 @font-face {
-  font-family: "EB Garamond";
-  src: url("/fonts/EBGaramond-Variable.woff2") format("woff2");
-  font-weight: 400 800;
-  font-style: normal;
+  font-family: "Sansita";
+  src: url("/fonts/sansita-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "EB Garamond";
-  src: url("/fonts/EBGaramond-Italic-Variable.woff2") format("woff2");
-  font-weight: 400 800;
-  font-style: italic;
+  font-family: "Sansita";
+  src: url("/fonts/sansita-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/Inter-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
-  font-weight: 100 800;
-  font-style: normal;
+  font-family: "Karla";
+  src: url("/fonts/karla-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }

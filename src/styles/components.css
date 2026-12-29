@@ -1,34 +1,48 @@
 /*
- * COMPONENT CLASSES — The Studio
+ * COMPONENT CLASSES: The Studio
  */
 
-.container {
-  max-width: 1280px;
+.wrap {
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 clamp(24px, 6vw, 80px);
+  padding-inline: var(--gutter);
 }
 
-/* Section eyebrow label (tracked caps in clay) */
-.section-eyebrow {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--clay);
-  margin: 0;
+/* Painted like an enamel sign screwed to the wall */
+.sign-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 26px 14px;
+  border: var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast);
 }
 
-/* Screen-reader only */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.sign-button:hover {
+  background: var(--lamp);
+}
+
+.sign-button--door {
+  background: var(--brand-accent);
+  color: var(--text-inv);
+}
+
+.sign-button--door:hover {
+  background: var(--brand-accent-dark);
+}
+
+/* The little black and white tile in the entryway */
+.tile-floor {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='none' stroke='%231c2622' stroke-opacity='.28' stroke-width='1.2'%3E%3Cpath d='M0 9v10M28 9v10M9 0h10M9 28h10M0 9l9-9M19 0l9 9M28 19l-9 9M9 28l-9-9'/%3E%3C/g%3E%3Cg fill='%231c2622'%3E%3Cpath d='M0 0h7L0 7zM28 0v7l-7-7zM28 28h-7l7-7zM0 28v-7l7 7z'/%3E%3C/g%3E%3C/svg%3E");
 }

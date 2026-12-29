@@ -1,20 +1,19 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
 import Hero from "../components/sections/Hero.astro";
-import Origin from "../components/sections/Origin.astro";
-import InResidence from "../components/sections/InResidence.astro";
+import Place from "../components/sections/Place.astro";
+import SayHi from "../components/sections/SayHi.astro";
 import Visit from "../components/sections/Visit.astro";
-import { site } from "../lib/site";
 ---
 
 <PageLayout
   title="Walnut Hills, Cincinnati"
-  description={`${site.tagline} Home to Scrappy Hat Solutions and Marigold Birth Collective.`}
+  description="A storefront in Walnut Hills, Cincinnati, home to Scrappy Hat and Marigold Birth Collective. Want a place to work next to other people? Tell us you're interested."
   canonicalPath="/"
   ogImage="/og-image.png"
 >
   <Hero />
-  <Origin />
-  <InResidence />
+  <Place />
+  <SayHi />
   <Visit />
 </PageLayout>

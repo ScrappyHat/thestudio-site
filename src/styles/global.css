@@ -5,26 +5,11 @@
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-bg-warm: var(--bg-warm);
-  --color-bg-aged: var(--bg-aged);
-  --color-cream: var(--cream);
   --color-brand: var(--brand-primary);
-  --color-brand-light: var(--brand-primary-light);
-  --color-brand-card: var(--brand-primary-card);
-  --color-brand-pale: var(--brand-primary-pale);
-  --color-accent: var(--clay);
-  --color-accent-light: var(--brand-accent-light);
+  --color-accent: var(--brand-accent);
   --color-text: var(--text);
   --color-text-soft: var(--text-soft);
-  --color-text-muted: var(--text-muted);
-  --color-text-faint: var(--text-faint);
-  --color-border: var(--border);
-  --color-border-soft: var(--border-soft);
-  --color-border-strong: var(--border-strong);
-
-  --font-display: var(--font-display);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-mono);
+  --color-cream: var(--surface);
 }
 
 /* ===== BASE ===== */
@@ -32,7 +17,6 @@
 html {
   background-color: var(--bg);
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -40,17 +24,39 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
 a {
   color: inherit;
-  transition: color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+:focus-visible {
+  outline: 4px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

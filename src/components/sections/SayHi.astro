@@ -1,0 +1,253 @@
+---
+import { site } from "../../lib/site";
+
+const does = [
+  "build things",
+  "run a business nearby",
+  "freelance",
+  "work from home",
+  "make art",
+  "do a bit of everything",
+];
+const wants = [
+  "get out of the house",
+  "work next to other people",
+  "meet people nearby",
+  "come see the place",
+];
+---
+
+<section id="say-hi" class="say-hi">
+  <div class="wrap layout">
+    <div class="intro">
+      <h2>Tell us you're interested</h2>
+      <p>Nothing's set yet. We're just seeing who's out there and what would be useful.</p>
+      <p>Fill in the blanks and it'll open as an email for you to send. This page doesn't save anything.</p>
+    </div>
+
+    <div class="note" data-note data-email={site.email}>
+      <span class="tape" aria-hidden="true"></span>
+      <p class="line">
+        Hi, I'm
+        <input type="text" name="name" aria-label="Your name" placeholder="your name" autocomplete="name" maxlength="80" />
+      </p>
+      <p class="line">
+        and I
+        <select name="does" aria-label="What you do">
+          {does.map((d) => <option>{d}</option>)}
+        </select>
+      </p>
+      <p class="line">
+        I'd like to
+        <select name="wants" aria-label="What you'd like to do">
+          {wants.map((w) => <option>{w}</option>)}
+        </select>
+      </p>
+      <label class="more">
+        <span>Anything else? (optional)</span>
+        <textarea name="more" rows="2" maxlength="800"></textarea>
+      </label>
+      <a class="sign-button sign-button--door" data-send href={`mailto:${site.email}?subject=${encodeURIComponent("I'm interested in the Studio")}`}>Open it in my email</a>
+      <p class="direct">
+        Or write to <a href={`mailto:${site.email}`}>{site.email}</a>{" "}
+        <button type="button" data-copy hidden>Copy address</button>
+        <span class="sr-only" role="status" data-status></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .say-hi {
+    padding-block: var(--section);
+    border-block: var(--line);
+    background: var(--brand-accent);
+    color: var(--text-inv);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .intro p {
+    margin-top: 18px;
+    max-width: 30em;
+    font-size: var(--text-lg);
+  }
+
+  .note {
+    position: relative;
+    padding: 40px 22px 24px;
+    border: var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .tape {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    width: 120px;
+    height: 32px;
+    margin-left: -60px;
+    border: var(--line);
+    background: var(--lamp);
+    transform: rotate(-2deg);
+  }
+
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(23px, 2.4vw, 31px);
+    line-height: 1.3;
+  }
+
+  input,
+  select {
+    flex: 1 1 180px;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 4px 6px;
+    border: 0;
+    border-bottom: var(--line);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--brand-accent);
+    font: inherit;
+  }
+
+  select {
+    appearance: none;
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M2 2l7 7 7-7' fill='none' stroke='%231c2622' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  input::placeholder {
+    color: #66716c;
+    opacity: 1;
+  }
+
+  @media (max-width: 599px) {
+    select[name="wants"] {
+      flex-basis: 100%;
+    }
+  }
+
+  .more {
+    display: block;
+    margin: 22px 0;
+    font-weight: 600;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+  }
+
+  .note .sign-button {
+    width: 100%;
+  }
+
+  .direct {
+    margin-top: 16px;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .direct a,
+  .direct button {
+    display: inline-block;
+    margin-right: 8px;
+    padding-block: 8px;
+  }
+
+  .direct button {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 5fr 7fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .note {
+      padding: 52px 44px 32px;
+    }
+
+    .note .sign-button {
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  const note = document.querySelector<HTMLElement>("[data-note]");
+
+  if (note) {
+    const email = note.dataset.email ?? "";
+    const send = note.querySelector<HTMLAnchorElement>("[data-send]")!;
+    const copy = note.querySelector<HTMLButtonElement>("[data-copy]")!;
+    const status = note.querySelector<HTMLElement>("[data-status]")!;
+    const value = (name: string) =>
+      note.querySelector<HTMLInputElement>(`[name="${name}"]`)!.value.trim();
+
+    const update = () => {
+      const name = value("name");
+      const body = [
+        `Hi, ${name ? `I'm ${name} and ` : ""}I ${value("does")}. I'd like to ${value("wants")}.`,
+        value("more"),
+        name,
+      ]
+        .filter(Boolean)
+        .join("\r\n\r\n");
+      send.href = `mailto:${email}?subject=${encodeURIComponent("I'm interested in the Studio")}&body=${encodeURIComponent(body)}`;
+    };
+
+    note.addEventListener("input", update);
+    update();
+
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          copy.textContent = "Copied";
+          status.textContent = "Email address copied";
+        } catch {
+          status.textContent = "Couldn't copy. Select the address instead.";
+        }
+      });
+    }
+  }
+</script>
