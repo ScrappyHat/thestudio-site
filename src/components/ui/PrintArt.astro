@@ -1,40 +1,41 @@
 ---
 /**
- * One framed print, drawn in a 40 x 52 box. Goes inside an <svg>.
- * Loosely after the real ones in the front window.
+ * One painting, drawn in a 40 x 46 box. Goes inside an <svg>.
+ * Loosely after the real ones on the wall at the Studio.
  */
 interface Props {
-  art: "green" | "pink" | "orange" | "teal";
+  art: "red" | "sea" | "pink" | "teal";
 }
 
 const { art } = Astro.props;
 ---
 
-<rect width="40" height="52" fill="#fff" stroke="#1c2622" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></rect>
 <g stroke="none">
-  <path d="M7 8h26v34H7z" fill={`var(--print-${art})`}></path>
-  {art === "green" && (
+  {art === "red" && (
     <>
-      <path d="M12 23c-3-6 3-11 7-9 3-5 11-2 10 4 4 3 1 10-4 9-4 3-11 2-13-4z" fill="#d3ecaa"></path>
-      <path d="M19 24h3l1 18h-5z" fill="#3f7a22"></path>
+      <path d="M0 0h40v46H0z" fill="#b8234c"></path>
+      <path d="M2 7q10-3 19 0t17-1M4 14q9 3 17 0t15 1M2 21q12-3 20 0t16 0M5 28q8 3 16 0t17 1M2 35q11-3 19 0t15-1M6 41q9 2 15 0t14 0" fill="none" stroke="#f7d5dd" stroke-width="2" stroke-linecap="round"></path>
+    </>
+  )}
+  {art === "sea" && (
+    <>
+      <path d="M0 0h40v46H0z" fill="#3d5fb8"></path>
+      <path d="M0 15q10-3 20 0t20 0v31H0z" fill="#3fabc0"></path>
+      <path d="M0 29q10 3 20 0t20 0v17H0z" fill="#7cc79a"></path>
     </>
   )}
   {art === "pink" && (
     <>
-      <circle cx="21" cy="19" r="7" fill="#ffd3df"></circle>
-      <path d="M7 32c6-7 11-6 15-1 4-4 8-4 11-1v12H7z" fill="#a62a52"></path>
-    </>
-  )}
-  {art === "orange" && (
-    <>
-      <path d="M20 12c8 7 8 18 0 26-8-8-8-19 0-26z" fill="#ffdcb8"></path>
-      <path d="M19 12h2v30h-2z" fill="#a8501b"></path>
+      <path d="M0 0h40v46H0z" fill="#e08aa6"></path>
+      <path d="M8 5v12M15 20v18M22 6v16M29 24v15M34 7v12M9 28v11" fill="none" stroke="#b9557a" stroke-width="2" stroke-linecap="round"></path>
     </>
   )}
   {art === "teal" && (
     <>
-      <path d="M7 19c5-5 8 3 13 0s8-3 13 0v7c-5-3-8 3-13 0s-8-4-13 0z" fill="#c9eef4"></path>
-      <path d="M7 32c5-5 8 3 13 0s8-3 13 0v10H7z" fill="#1d6f80"></path>
+      <path d="M0 0h40v46H0z" fill="#23879b"></path>
+      <path d="M9 11h22v24H9z" fill="#eef1ec"></path>
+      <path d="M12 21q8-3 16 0v4q-8 3-16 0z" fill="#1c5563"></path>
     </>
   )}
 </g>
+<rect width="40" height="46" fill="none" stroke="#1c2622" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></rect>
