@@ -391,10 +391,9 @@ export const across = (() => {
     [2430, 2490, 2560, 2625].map((x) => box(x, 230, 26, 44, "#5b6f78")).join("") +
     poly([[2640, 268], [2720, 172], [2990, 172], [3080, 268]], "#3d5059") + box(2652, 262, 418, 158, "#5a6468") +
     [2690, 2780, 2900, 2980].map((x) => box(x, 316, 42, 36, "#42535b")).join("") +
-    box(3110, 236, 1800, 184, "#435760") +
-    box(2400, 396, 3000, 60, "#3a4b54") +
+    box(2400, 396, 900, 60, "#3a4b54") +
     // the lot
-    poly([[1902, 446], [5400, 410], [5400, 530], [1902, 530]], "#4c585c") +
+    poly([[1902, 446], [3300, 432], [3300, 530], [1902, 530]], "#4c585c") +
     // the gray building itself
     poly([[1908, 48], [1908, 30], [1946, 30], [1946, 50], [1976, 50], [1976, 42], [2290, 42], [2290, 54], [2316, 54], [2316, 28], [2326, 28], [2326, 18], [2346, 18], [2346, 28], [2358, 28], [2358, 460], [1908, 460]], wall) +
     poly([[2358, 28], [2358, 460], [2408, 452], [2408, 34], [2398, 34], [2398, 26], [2384, 26], [2384, 48], [2370, 48], [2370, 28]], deep) +
@@ -405,6 +404,55 @@ export const across = (() => {
     box(2182, 216, 176, 158, pale) + box(2192, 224, 142, 140, "#33454e") + poly([[2290, 224], [2334, 224], [2334, 262], [2240, 364], [2200, 364]], "#3f535d") +
     box(2366, 222, 34, 228, pale) + box(2371, 260, 24, 186, "#33454e") +
     box(1908, 452, 450, 9, "#35454d")
+  );
+})();
+
+/** The brick building attached on the left, with its deep balconies. Faded, like everything that isn't 705. */
+export const nextDoor = (() => {
+  const brick = "#4b4447";
+  const deep = "#3f3b40";
+  const dark = "#24333b";
+  const stone = "#7a8482";
+  const trim = "#43565b";
+  const lit = "#566b6f";
+  const rail = (x: number, y: number, w: number, h: number) =>
+    line(`M${x} ${y + h / 2}h${w}`, "#141f25", h, 'stroke-dasharray="3 13"') + box(x - 4, y - 3, w + 8, 6, "#141f25");
+  // a balcony floor that bows out toward the street
+  const slab = (x: number, y: number, w: number) =>
+    poly([[x - 40, y + 14], [x + 40, y], [x + w - 40, y], [x + w + 40, y + 14], [x + w + 40, y + 26], [x + w - 34, y + 46], [x + 34, y + 46], [x - 40, y + 26]], stone) +
+    poly([[x - 40, y + 26], [x + w + 40, y + 26], [x + w - 34, y + 46], [x + 34, y + 46]], "#59666a");
+  const balconies = (x: number) =>
+    [[-722, 278], [-346, 314]].map(([y, h]) =>
+      box(x + 74, y, 438, h, dark) + box(x + 74, y, 438, 34, "#1b272e") +
+      box(x + 150, y + 74, 78, h - 74, "#33454c") + box(x + 262, y + 60, 62, h - 60, "#4a5c62") + box(x + 372, y + 86, 92, 110, "#33454c") +
+      box(x + 498, y, 14, h, deep) + rail(x + 74, y + h - 98, 438, 98)
+    ).join("") +
+    slab(x + 74, -448, 438) + box(x, -36, 586, 74, stone) + slab(x + 74, -34, 438) +
+    // its shop window
+    box(x + 6, 60, 574, 444, trim) + box(x + 20, 72, 380, 84, dark) + box(x + 20, 170, 380, 236, dark) + box(x + 418, 72, 60, 334, "#1d2b33") + box(x + 500, 84, 66, 420, "#1d2b33") +
+    poly([[x + 300, 170], [x + 380, 170], [x + 170, 406], [x + 90, 406]], "#34474f") +
+    [140, 270].map((d) => box(x + d, 72, 12, 334, trim)).join("") + box(x + 20, 430, 380, 56, lit) + box(x + 20, 410, 458, 8, lit);
+  const doorway = (x: number) =>
+    box(x, -865, 343, 1370, brick) + box(x, -865, 10, 830, deep) + box(x + 333, -865, 10, 830, deep) +
+    [[-690, 286], [-250, 216]].map(([y, h]) =>
+      box(x + 96, y, 150, h, trim) + box(x + 108, y + 12, 126, h - 22, dark) +
+      times(Math.floor(h / 18), (i) => box(x + 108, y + 14 + i * 9, 126, 5, "#5d7077")) + box(x + 104, y + h / 2, 134, 8, trim) +
+      box(x + 80, y + h, 182, 16, stone)
+    ).join("") +
+    box(x + 76, -286, 190, 32, stone) +
+    box(x - 10, -36, 363, 82, stone) + box(x - 10, 40, 363, 8, "#59666a") +
+    [x + 10, x + 265].map((px) => box(px - 6, 48, 80, 62, stone) + box(px, 110, 68, 310, brick) + box(px - 6, 420, 80, 86, stone)).join("") +
+    box(x + 78, 48, 187, 80, deep) + box(x + 78, 128, 187, 18, stone) +
+    box(x + 84, 150, 175, 354, trim) + box(x + 98, 172, 66, 220, dark) + box(x + 178, 172, 66, 220, dark) + box(x + 170, 150, 3, 354, dark);
+  const wing = (x: number) => box(x, -865, 586, 1370, brick) + box(x + 210, -830, 110, 28, deep) + balconies(x);
+  return (
+    wing(-528) + doorway(-871) + wing(-1457) +
+    // stone band and cornice, stepping forward over the doorway
+    box(-1457, -772, 1515, 50, stone) + box(-1457, -724, 1515, 7, deep) + box(-881, -778, 363, 58, stone) +
+    box(-1457, -905, 1515, 46, trim) + line("M-1450-880H58", lit, 8, 'stroke-dasharray="22 14" opacity=".5"') +
+    box(-1457, -972, 1515, 68, trim) + box(-1457, -930, 1515, 26, "#2f4147") + box(-1457, -976, 1515, 9, lit) +
+    box(-893, -984, 387, 62, trim) + box(-893, -988, 387, 9, lit) + [-880, -550].map((x) => box(x, -930, 26, 74, lit) + box(x + 26, -930, 8, 74, "#2f4147")).join("") +
+    box(-1457, 500, 1515, 14, "#1f2a2e")
   );
 })();
 

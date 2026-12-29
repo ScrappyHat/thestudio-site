@@ -44,35 +44,49 @@ import Storefront from "../ui/Storefront.astro";
     padding-bottom: calc(var(--scene-h) * 0.086);
   }
 
-  /* The building runs off the left edge; the words sit in the sky past its corner */
+  /*
+   * The scene grows to fill the first screen, so the Studio gets bigger with the window.
+   * The street always ends just past the two houses (0.714 of the scene's height beyond
+   * the building's corner); any extra width shows more of the block on the left.
+   */
   @media (min-width: 1000px) {
     .hero {
-      --scene-h: clamp(760px, 63vw, 1100px);
+      --scene-h: max(760px, min(63vw, 100svh - 84px, 1600px));
+      --past-corner: min(45vw, var(--scene-h) * 0.714);
       padding-top: 84px;
     }
 
     .hero-building {
-      margin-right: 45%;
+      margin-right: var(--past-corner);
       padding-bottom: 0;
     }
 
     .hero-words {
       position: absolute;
       z-index: 2;
-      left: 55%;
       top: 84px;
       right: 0;
+      width: var(--past-corner);
       height: calc(var(--scene-h) * 0.6);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      max-width: 700px;
-      padding: 0 var(--gutter) 0 clamp(28px, 4vw, 64px);
+      max-width: none;
+      padding: 0 clamp(20px, 2.8vw, 72px) 0 clamp(28px, var(--scene-h) * 0.055, 90px);
     }
 
     h1 {
-      font-size: clamp(42px, 4.3vw, 70px);
+      font-size: clamp(42px, min(4.3vw, var(--scene-h) * 0.074), 118px);
+    }
+
+    p {
+      font-size: clamp(19px, var(--scene-h) * 0.0235, 34px);
+    }
+
+    .hero-words a {
+      font-size: clamp(21px, var(--scene-h) * 0.021, 30px);
+      padding: 0.6em 1.25em 0.7em;
     }
   }
 </style>

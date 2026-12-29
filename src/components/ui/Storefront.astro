@@ -29,6 +29,10 @@ import * as art from "../../lib/facade";
           <stop offset=".78" stop-color="#6f7073"></stop>
           <stop offset="1" stop-color="#bd9079"></stop>
         </linearGradient>
+        <linearGradient id="into-evening" x1="-620" y1="0" x2="-1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#27424f" stop-opacity="0"></stop>
+          <stop offset="1" stop-color="#27424f"></stop>
+        </linearGradient>
         <clipPath id="glass"><path d="M1166 64l56-8h340v364h-340l-56-20z"></path></clipPath>
         <clipPath id="door-hole"><path d="M1024 200h122v290h-122z"></path></clipPath>
         <clipPath id="half-clip"><path d="M979-1100h1000v1640H979z"></path></clipPath>
@@ -41,11 +45,16 @@ import * as art from "../../lib/facade";
       <g set:html={art.across} />
 
       <!-- sidewalk, curb, street -->
-      <path d="M-10 506h5400v112H-10z" fill="#6f7a7c"></path>
-      <path d="M330 512l-60 106M690 512l-28 106M966 512v106M1244 512l20 106M1640 512l58 106M2040 512l98 106M2440 512l130 106M2840 512l160 106M3240 512l190 106" stroke="#566265" stroke-width="3"></path>
-      <path d="M-10 618h5400v15H-10z" fill="#8b9492"></path>
-      <path d="M-10 633h5400v600H-10z" fill="#38464c"></path>
-      <path d="M-10 633h5400v7H-10z" fill="#27343a"></path>
+      <path d="M-1500 506h4800v112h-4800z" fill="#6f7a7c"></path>
+      <path d="M-1230 512l-150 106M-870 512l-132 106M-510 512l-114 106M-110 512l-86 106M330 512l-60 106M690 512l-28 106M966 512v106M1244 512l20 106M1640 512l58 106M2040 512l98 106M2440 512l130 106M2840 512l160 106" stroke="#566265" stroke-width="3"></path>
+      <path d="M-1500 618h4800v15h-4800z" fill="#8b9492"></path>
+      <path d="M-1500 633h4800v600h-4800z" fill="#38464c"></path>
+      <path d="M-1500 633h4800v7h-4800z" fill="#27343a"></path>
+
+      <!-- next door, melting into the evening on very wide screens -->
+      <g set:html={art.nextDoor} />
+      <path d="M-8000-1100h6562v2400h-6562z" fill="#27424f"></path>
+      <path d="M-1440-1100h820v2400h-820z" fill="url(#into-evening)"></path>
 
       <!-- the building at dusk -->
       <g class="dusk">
