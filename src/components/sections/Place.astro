@@ -36,7 +36,7 @@ import { residents } from "../../data/residents";
       </div>
 
       <figure class="cell photo c">
-        <Image src={corner} alt="A corner with two big paintings, one in teal, pink and yellow and one deep red, with a pink bench between them and a desk in front." widths={[420, 800, 1200, 1800]} sizes="(min-width: 900px) 58vw, 92vw" />
+        <Image src={corner} alt="A corner with two big paintings, one in teal, pink and yellow and one deep red, with a pink bench between them." widths={[800, 1200, 1800]} sizes="(min-width: 900px) 60vw, 165vw" />
       </figure>
 
       <figure class="cell photo k">
@@ -104,11 +104,11 @@ import { residents } from "../../data/residents";
   }
 
   .c {
-    aspect-ratio: 7 / 4;
+    aspect-ratio: 1 / 1;
   }
 
   .c :global(img) {
-    object-position: 15% 50%;
+    object-position: 53% 50%;
   }
 
   .k {
@@ -211,12 +211,13 @@ import { residents } from "../../data/residents";
     }
 
     .you h3 {
-      font-size: 44px;
+      font-size: clamp(52px, 5.4vw, 80px);
+      line-height: 1;
     }
 
     .you p {
-      max-width: 32em;
-      font-size: var(--text-lg);
+      max-width: 26em;
+      font-size: clamp(20px, 1.7vw, 25px);
     }
 
     .mosaic .a { grid-area: 1 / 1 / 2 / 6; }
@@ -224,8 +225,8 @@ import { residents } from "../../data/residents";
     .mosaic .e { grid-area: 2 / 1 / 3 / 5; }
     .mosaic .f { grid-area: 2 / 5 / 3 / 9; }
     .mosaic .w { grid-area: 2 / 9 / 3 / 13; }
-    .mosaic .h { grid-area: 3 / 8 / 4 / 13; }
-    .mosaic .c { grid-area: 3 / 1 / 4 / 8; }
+    .mosaic .h { grid-area: 3 / 1 / 4 / 9; }
+    .mosaic .c { grid-area: 3 / 9 / 4 / 13; }
     .mosaic .k { grid-area: 4 / 6 / 5 / 13; }
     .mosaic .m { grid-area: 4 / 1 / 5 / 6; }
   }
