@@ -19,6 +19,9 @@
   --brick: #93402f;
   --brick-dark: #7f3426;
 
+  /* The sky behind the building */
+  --evening: #27424f;
+
   /* The prints in the window */
   --print-green: #86c440;
   --print-pink: #e2557f;

@@ -2,9 +2,10 @@
 import PrintArt from "./PrintArt.astro";
 
 /**
- * The drawn storefront at 705 East McMillan.
- * Scales so the door and bay window always stay in view; the ends crop off
- * on small screens. The door is a real button.
+ * 705 East McMillan, drawn from photos: three floors, two stacked bays, the
+ * bracketed cornice. 705 and 707 are mirror images, so one half is drawn and
+ * used twice. Evening falls over everything except the Studio, where the
+ * lights are on. The red door is a real button.
  */
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const prints = [
@@ -14,26 +15,45 @@ const prints = [
   { x: 1212, art: "teal" },
 ] as const;
 
-// The bare street tree out front: each branch is a line and its thickness
+// The bay: a flat front with two angled sides, seen from the sidewalk,
+// so every line on the sides slopes down and away.
+const BAY = { mid: 1336, front: 142, side: 226, drop: 32 };
+const course = (y: number, h: number, out = 0) => {
+  const { mid, front, side, drop } = BAY;
+  const f = front + out / 2;
+  const w = side + out;
+  return `M${mid - f} ${y}H${mid + f}L${mid + w} ${y + drop}v${h}L${mid + f} ${y + h}H${mid - f}L${mid - w} ${y + drop + h}v${-h}z`;
+};
+// A four-sided shape on one angled side; a and b run 0 (front) to 1 (wall)
+const onSide = (dir: 1 | -1, a: number, b: number, y1: number, y2: number) => {
+  const { mid, front, side, drop } = BAY;
+  const x = (t: number) => mid + dir * (front + t * (side - front));
+  return `M${x(a)} ${y1 + a * drop}L${x(b)} ${y1 + b * drop}L${x(b)} ${y2 + b * drop}L${x(a)} ${y2 + a * drop}z`;
+};
+const floors = [
+  { top: -300, sill: -74, skirt: 118, diamond: [84, 36] },
+  { top: -640, sill: -440, skirt: 94, diamond: [56, 24] },
+];
+const beads = (x1: number, x2: number, y: number) => `M${x1 + 6} ${y}H${x2 - 4}`;
+// The bare tree by 707: each branch is a line and its thickness
 const tree: [string, number][] = [
-  ["M1598 536C1606 440 1604 340 1600 236", 26],
-  ["M1600 250C1596 190 1606 130 1622 70", 18],
-  ["M1602 252C1640 200 1690 110 1758 34", 17],
-  ["M1622 74C1630 20 1626 -30 1640 -84", 11],
-  ["M1622 74C1608 20 1606 -20 1590 -56", 9],
-  ["M1640 -80C1646 -120 1640 -150 1652 -186", 6],
-  ["M1640 -80C1628 -120 1624 -140 1612 -168", 5],
-  ["M1631 10C1656 -20 1668 -50 1672 -92", 6],
-  ["M1670 150C1672 110 1688 60 1684 14", 7],
-  ["M1684 20C1690 -10 1704 -24 1712 -50", 4],
-  ["M1700 108C1740 92 1770 96 1806 72", 6],
-  ["M1770 90C1790 96 1806 104 1824 104", 4],
+  ["M560 560C568 440 566 330 562 226", 26],
+  ["M562 240C556 160 530 90 500 10", 18],
+  ["M564 246C590 170 640 90 690 20", 17],
+  ["M502 16C490 -60 500 -130 480 -210", 11],
+  ["M500 10C470 -40 440 -70 410 -120", 9],
+  ["M690 20C710 -60 700 -120 726 -190", 11],
+  ["M688 22C730 -20 770 -40 800 -90", 8],
+  ["M482 -204C476 -260 490 -300 484 -350", 6],
+  ["M482 -200C460 -240 450 -260 446 -300", 5],
+  ["M724 -186C716 -240 730 -280 724 -330", 6],
+  ["M724 -186C746 -220 752 -250 770 -280", 5],
 ];
 ---
 
 <div class="scene">
   <div class="scene-inner" data-storefront>
-    <svg viewBox="0 0 1920 560" aria-hidden="true" focusable="false">
+    <svg viewBox="0 -840 1920 1410" aria-hidden="true" focusable="false">
       <defs>
         <pattern id="tin" width="44" height="26" patternUnits="userSpaceOnUse">
           <rect width="44" height="26" fill="#b9c1bb"></rect>
@@ -51,8 +71,14 @@ const tree: [string, number][] = [
         <clipPath id="side-glass"><path d="M876 132l56-8v302l-56-18z"></path></clipPath>
         <clipPath id="door-hole"><path d="M734 192h122v304H734z"></path></clipPath>
 
-        <!-- 705 and 707 are mirror images, so the trim is drawn once -->
-        <g id="trim">
+        <pattern id="brick" width="96" height="56" patternUnits="userSpaceOnUse">
+          <rect width="96" height="56" fill="#b75d43"></rect>
+          <path d="M0 0h48v14H0zM72 28h24v14H72zM0 28h24v14H0z" fill="#a9513a"></path>
+          <path d="M24 14h48v14H24zM48 42h48v14H48z" fill="#c36a4e"></path>
+          <path d="M0 0h96M0 14h96M0 28h96M0 42h96M0 0v14M48 0v14M24 14v14M72 14v14M0 28v14M48 28v14M24 42v14M72 42v14" stroke="#7c3524" stroke-opacity=".55" stroke-width="2.4" fill="none"></path>
+        </pattern>
+
+        <g id="window-trim">
           <g class="ink">
             <!-- window frame -->
             <path d="M876 132l56-8v302l-56-18z"></path>
@@ -63,6 +89,11 @@ const tree: [string, number][] = [
             <path d="M932 428h344v74H932z" fill="var(--brand-primary-light)"></path>
             <path d="M880 428l42 13v46l-42-5zM950 444h138v42H950zM1114 444h144v42h-144z" fill="var(--brand-primary-pale)"></path>
             <path d="M868 404l64 20v10l-64-20zM932 422h346v12H932z" fill="var(--brand-accent)"></path>
+            <path d={`${beads(938, 1096, 193)}${beads(1106, 1270, 193)}${beads(932, 1278, 428)}`} class="beads"></path>
+          </g>
+        </g>
+        <g id="trim">
+          <g class="ink">
             <!-- double doors -->
             <path d="M1330 118h236v386h-236z" fill="var(--brand-primary-light)"></path>
             <circle cx="1448" cy="164" r="41" fill="var(--brand-primary-pale)"></circle>
@@ -70,38 +101,175 @@ const tree: [string, number][] = [
             <path d="M1346 226h204v272h-204zM1448 226v272" fill="var(--brand-primary)"></path>
             <path d="M1368 246h58v190h-58zM1470 246h58v190h-58z" fill="var(--glass)"></path>
             <path d="M1356 462h84v30h-84zM1456 462h84v30h-84z" fill="#cbb9a3"></path>
+            <path d="M1362 240h70v8h-70zM1464 240h70v8h-70zM1362 434h70v8h-70zM1464 434h70v8h-70z" fill="var(--brand-primary-light)"></path>
             <path d="M1438 372v24M1458 372v24"></path>
+            <path d={beads(1342, 1554, 217)} class="beads"></path>
           </g>
           <!-- pilasters: right of the window, and the corner -->
-          {[1282, 1580].map((x) => (
+          {[1282, 1576].map((x) => (
             <g class="ink">
               <path d={`M${x} 104h40v400h-40z`} fill="var(--brand-primary-light)"></path>
-              <path d={`M${x + 9} 122h22v36h-22zM${x + 9} 190h22v190h-22z`} fill="var(--brand-primary-pale)"></path>
+              <path d={`M${x + 9} 126h22v34h-22zM${x + 9} 190h22v190h-22z`} fill="var(--brand-primary-pale)"></path>
               <path d={`M${x - 5} 392h50v14h-50zM${x - 5} 484h50v22h-50z`} fill="var(--brand-primary)"></path>
-              <path d={`M${x + 4} 168h32v12h-32z`} fill="var(--brand-accent)"></path>
+              <path d={`M${x - 6} 102h52v14h-52z`} fill="var(--brand-primary-pale)"></path>
+              <path d={`M${x + 7} 174h28`} class="dots"></path>
             </g>
           ))}
         </g>
+
+        <!-- one half of the building: everything 705 and 707 have in common -->
+        <clipPath id="half-clip"><path d="M979-900h1100v1500H979z"></path></clipPath>
+        <g id="half" clip-path="url(#half-clip)">
+          <path d="M940-700h962V10H940z" fill="url(#brick)"></path>
+          <path d="M940 30h962v480H940z" fill="var(--brand-primary)"></path>
+          <path d="M1902-700V506" class="ink"></path>
+
+          <!-- the two windows past the bay -->
+          {[-270, -610].map((y) => (
+            <g class="ink">
+              <path d={`M1688 ${y}h108v182h-108z`} fill="var(--brand-primary)"></path>
+              <path d={`M1700 ${y + 10}h84v78h-84zM1700 ${y + 94}h84v80h-84z`} fill="var(--glass)"></path>
+              <path d={range(6).map((i) => `M1704 ${y + 20 + i * 11}h76`).join("")} class="blinds"></path>
+              <path d={`M1670 ${y - 30}h144v30h-144zM1674 ${y + 182}h136v16h-136z`} fill="#e3d9c6"></path>
+            </g>
+          ))}
+
+          <!-- roof cornice -->
+          <g class="ink">
+            <path d="M940-774h974v84H940z" fill="var(--brand-primary-light)"></path>
+            <path d="M940-700h974v14H940z" fill="var(--brand-primary-pale)"></path>
+            <path d="M940-790h982v18H940z" fill="var(--brand-primary)"></path>
+            <path d="M940-820h996v30H940z" fill="var(--brand-primary-light)"></path>
+            <path d="M940-832h1004v14H940z" fill="var(--brand-primary-pale)"></path>
+          </g>
+          <path d="M1000-760H1896" class="squares"></path>
+          {[1690, 1820].map((x) => (
+            <g class="ink detail">
+              <path d={`M${x - 22} -746h44v34h-44z`} fill="var(--brand-primary-pale)"></path>
+              <path d={`M${x} -741l5 8 9 4-9 4-5 8-5-8-9-4 9-4z`} fill="var(--brand-accent-light)"></path>
+            </g>
+          ))}
+          {[1060, 1622, 1756, 1882].map((x) => (
+            <g class="ink">
+              <path d={`M${x - 15} -776h30v40q-2 22-8 30v28h-14v-28q-6-8-8-30z`} fill="var(--brand-primary)"></path>
+              <path d={`M${x - 20} -788h40v14h-40z`} fill="var(--brand-primary-pale)"></path>
+              <path d={`M${x} -764v52`} class="detail"></path>
+            </g>
+          ))}
+
+          <!-- storefront cornice -->
+          <g class="ink">
+            <path d="M940-6h970v18H940z" fill="var(--brand-primary-pale)"></path>
+            <path d="M940 12h966v18H940z" fill="var(--brand-primary-light)"></path>
+            <path d="M940 30h962v74H940z" fill="var(--brand-primary)"></path>
+          </g>
+
+          <use href="#window-trim" transform="translate(290 0)"></use>
+          <use href="#trim" transform="translate(290 0)"></use>
+
+          <!-- the bay, two floors -->
+          <g class="ink">
+            <path d="M1194 58h284l88 32v18h-460V90z" fill="var(--brand-primary)"></path>
+            <path d="M1204 72h52l-14 26h-80zM1270 72h58v26h-70zM1344 72h58l12 26h-70zM1416 72h52l42 26h-80z" fill="var(--brand-primary-pale)"></path>
+          </g>
+          {floors.map(({ top, sill, skirt, diamond: [dx, dy] }) => (
+            <g class="ink">
+              <!-- walls -->
+              <path d={course(top - 30, sill + skirt - top + 30)} fill="var(--brand-primary-light)"></path>
+              <path d={`M1194 ${top - 30}V${sill + skirt}M1478 ${top - 30}V${sill + skirt}`}></path>
+              <!-- windows, two up front and one on each side -->
+              {[1223, 1341].map((x) => (
+                <g>
+                  <path d={`M${x} ${top + 8}h108V${sill - 4}h-108z`} fill="var(--brand-primary)"></path>
+                  <path d={`M${x + 8} ${top + 16}h92V${(top + sill) / 2 - 2}h-92zM${x + 8} ${(top + sill) / 2 + 5}h92V${sill - 10}h-92z`} fill="var(--glass)"></path>
+                  <path d={range(7).map((i) => `M${x + 12} ${top + 27 + i * 11}h84`).join("")} class="blinds"></path>
+                </g>
+              ))}
+              {([1, -1] as const).map((dir) => (
+                <g>
+                  <path d={onSide(dir, 0.24, 0.8, top + 12, sill - 6)} fill="var(--brand-primary)"></path>
+                  <path d={`${onSide(dir, 0.34, 0.7, top + 20, (top + sill) / 2 - 2)}${onSide(dir, 0.34, 0.7, (top + sill) / 2 + 5, sill - 12)}`} fill="var(--glass)"></path>
+                  <path d={onSide(dir, 0.22, 0.82, sill + 24, sill + skirt - 16)} fill="var(--brand-primary-pale)"></path>
+                </g>
+              ))}
+              <!-- corner posts -->
+              {[1198, 1458].map((x) => (
+                <g class="detail">
+                  <path d={`M${x + 3} ${top + 22}h10V${sill - 14}h-10z`} fill="var(--brand-primary-pale)"></path>
+                  <path d={`M${x - 3} ${top + 4}h22v10h-22z`} fill="var(--brand-primary-pale)"></path>
+                </g>
+              ))}
+              <!-- the panel with the diamond -->
+              <path d={`M1212 ${sill + 22}h248V${sill + skirt - 14}h-248z`} fill="var(--brand-primary-pale)"></path>
+              <path d={`M1336 ${sill + skirt / 2 + 4 - dy}l${dx} ${dy}-${dx} ${dy}-${dx}-${dy}z`} fill="var(--brand-primary)"></path>
+              <path d={`M1336 ${sill + skirt / 2 + 4 - dy / 2}l${dx / 2.1} ${dy / 2}-${dx / 2.1} ${dy / 2}-${dx / 2.1}-${dy / 2}z`} fill="var(--brand-accent-light)"></path>
+              <path d={course(sill, 12, 8)} fill="var(--brand-primary-pale)"></path>
+            </g>
+          ))}
+          <g class="ink">
+            <!-- under the first floor panel, between floors, and the bay's own cornice -->
+            <path d={course(42, 16, 12)} fill="var(--brand-primary-pale)"></path>
+            <path d={course(-318, 10, 2)} fill="var(--brand-accent-light)"></path>
+            <path d={course(-342, 22, 12)} fill="var(--brand-primary)"></path>
+            <path d={course(-352, 10, 16)} fill="var(--brand-primary-pale)"></path>
+            <path d={course(-670, 18, 2)} fill="var(--brand-accent)"></path>
+            <path d={course(-700, 28, 18)} fill="var(--brand-primary-light)"></path>
+            <path d={course(-712, 12, 26)} fill="var(--brand-primary-pale)"></path>
+          </g>
+          <path d="M1202-661H1474M1486-657l70 26M1186-657l-70 26" class="beads"></path>
+        </g>
       </defs>
 
-      <!-- wall behind everything -->
-      <path d="M0 40h1920v470H0z" fill="var(--brand-primary)"></path>
+      <!-- the lot past the corner, and the little green building across it -->
+      <g class="ink">
+        <path d="M1902 474h3500v50H1902z" fill="#3b545c"></path>
+        <path d="M2560 392h620v84h-620z" fill="#4d7770"></path>
+        <path d="M2540 376h660v20h-660z" fill="#62897f"></path>
+        <path d="M2620 414h50v62h-50zM2730 412h80v36h-80zM2850 412h80v36h-80zM2990 414h50v62h-50z" fill="#35505b"></path>
+      </g>
 
-      <!-- 707, next door -->
+      <!-- the building -->
+      <use href="#half" transform="translate(1960 0) scale(-1 1)"></use>
+      <use href="#half"></use>
+
+      <!-- 707's front door and glass -->
       <g transform="translate(1670 0) scale(-1 1)">
-        <path d="M876 132l56-8h338v302H932l-56-18z" fill="var(--glass)"></path>
-        <use href="#trim"></use>
+        <path d="M878 134l52-6v58l-52 6zM940 126h154v60H940zM1108 126h160v60h-160zM878 206l52-6v220l-52-16zM940 200h154v220H940zM1108 200h160v220h-160z" fill="var(--glass)"></path>
         <g class="ink">
-          <path d="M734 130h122v50H734zM734 192h122v304H734z" fill="var(--glass)"></path>
-          <path d="M734 192h122v304H734zM752 212v178h86V212z" fill="var(--brand-accent)"></path>
+          <path d="M716 118h154v386H716z" fill="var(--brand-primary)"></path>
+          <path d="M734 130h122v50H734z" fill="var(--glass)"></path>
+          <path d="M734 192h122v304H734z" fill="var(--brand-accent)"></path>
+          <path d="M752 212h86v178h-86z" fill="var(--glass)"></path>
           <path d="M752 412h86v64h-86z" fill="var(--brand-accent-light)"></path>
           <path d="M716 498h154v18H716z" fill="url(#entry)"></path>
         </g>
-        <path d="M1030 226l-58 100M1054 232l-70 120M1190 300l-38 66M838 250l-44 76" class="shine"></path>
       </g>
       <text x="222" y="174" text-anchor="middle" class="number number--ink">707</text>
+      <text x="1738" y="174" text-anchor="middle" class="number number--ink">705</text>
 
-      <!-- 705, the Studio -->
+      <!-- the post both front doors share, and the bracket over it -->
+      <g class="ink">
+        <path d="M958 30h44v474h-44z" fill="var(--brand-primary-light)"></path>
+        <path d="M948 28h64v16h-64z" fill="var(--brand-primary-pale)"></path>
+        <path d="M969 64h22v88h-22zM969 190h22v190h-22z" fill="var(--brand-primary-pale)"></path>
+        <path d="M966 171h28" class="dots"></path>
+        <path d="M953 392h54v14h-54zM953 484h54v22h-54z" fill="var(--brand-primary)"></path>
+        <path d="M963-776h34v40q-2 22-9 30v28h-16v-28q-7-8-9-30z" fill="var(--brand-primary)"></path>
+        <path d="M958-788h44v14h-44z" fill="var(--brand-primary-pale)"></path>
+      </g>
+
+      <!-- sidewalk -->
+      <g class="ink">
+        <path d="M-10 504h1920v12H-10z" fill="#38433e"></path>
+        <path d="M-10 516h5400v60H-10z" fill="var(--sidewalk)"></path>
+        <path d="M300 516l-28 54M680 516l-13 54M960 516v54M1240 516l10 54M1640 516l29 54M2040 516l44 54M2440 516l60 54M2840 516l76 54M3240 516l90 54"></path>
+        <path d="M1622 506h234v22h-234z" fill="#dcd9d0"></path>
+      </g>
+
+      <!-- evening, over everything -->
+      <path d="M0-834h1946v18h-8v28h-14v18h-8v86h-12V-8h8v22h-4v18h-4v68h10v18h-10v272h9v18h-9v74h9v22h3491v70H0z" class="evening"></path>
+
+      <!-- 705, the Studio: lights on -->
       <g transform="translate(290 0)">
         <!-- inside, seen through the front window -->
         <g clip-path="url(#side-glass)">
@@ -138,13 +306,12 @@ const tree: [string, number][] = [
         <path d="M876 304l56 6v116l-56-18zM938 310h332v116H938z" class="frost"></path>
         <path d="M956 296l44-78M1236 300l24-42" class="shine"></path>
 
-        <use href="#trim"></use>
-        <text x="1448" y="174" text-anchor="middle" class="number number--ink">705</text>
+        <use href="#window-trim"></use>
 
         <!-- the entry: transom, inside the door, the door itself -->
         <g class="ink">
           <path d="M716 118h154v386H716z" fill="var(--brand-primary)"></path>
-          <path d="M734 130h122v50H734z" fill="var(--glass)"></path>
+          <path d="M734 130h122v50H734z" fill="#ffe7b3"></path>
           <text x="795" y="167" text-anchor="middle" class="number">705</text>
           <path d="M734 192h122v304H734z" fill="#f4eedd"></path>
         </g>
@@ -156,9 +323,10 @@ const tree: [string, number][] = [
             <path d="M786 392h30v-62h9v132h-9v-56h-21v56h-9z" fill="var(--print-orange)"></path>
           </g>
         </g>
+        <g class="ink"><path d="M716 498h154v18H716z" fill="url(#entry)"></path></g>
         <g class="ink door">
           <path d="M734 192h122v304H734z" fill="var(--brand-accent)"></path>
-          <path d="M752 212h86v178h-86z" fill="var(--glass)"></path>
+          <path d="M752 212h86v178h-86z" fill="#ffe7b3"></path>
           <path d="M764 360l50-84M790 372l36-60" class="shine"></path>
           <path d="M752 412h86v64h-86z" fill="var(--brand-accent-light)"></path>
           <path d="M778 436h34v12h-34z" fill="var(--brand-accent)"></path>
@@ -171,67 +339,15 @@ const tree: [string, number][] = [
         </g>
       </g>
 
-      <!-- cornice -->
-      <g class="ink">
-        <path d="M-10 36h1950v70H-10z" fill="var(--brand-primary)"></path>
-        <path d="M-10 0h1950v18H-10z" fill="var(--brand-primary-pale)"></path>
-        <path d="M-10 18h1950v18H-10z" fill="var(--brand-primary-light)"></path>
-      </g>
+      <!-- light on the sidewalk -->
+      <path d="M1222 516h338l90 54h-470z" class="spill"></path>
+      <path d="M1024 516h122l24 54h-160z" class="spill"></path>
+      <g class="ink"><path d="M1038 519h94l10 18h-114z" fill="#c99a62"></path></g>
 
-      <!-- the pilaster both front doors share -->
-      <g class="ink">
-        <path d="M958 40h44v464h-44z" fill="var(--brand-primary-light)"></path>
-        <path d="M950 36h60v18h-60z" fill="var(--brand-primary-pale)"></path>
-        <path d="M969 70h22v84h-22zM969 190h22v190h-22z" fill="var(--brand-primary-pale)"></path>
-        <path d="M963 164h34v14h-34z" fill="var(--brand-accent)"></path>
-        <path d="M953 392h54v14h-54zM953 484h54v22h-54z" fill="var(--brand-primary)"></path>
-      </g>
-
-      <!-- the bay, hanging out over our front window -->
-      <g class="ink" transform="translate(290 0)">
-        <path d="M986 58h228l64 26v24H922V84z" fill="var(--brand-primary)"></path>
-        <path d="M1000 72h62l-12 24h-82zM1080 72h40l4 24h-48zM1138 72h62l32 24h-82z" fill="var(--brand-primary-light)"></path>
-        <path d="M986-62h228v110H986z" fill="var(--brand-primary-light)"></path>
-        <path d="M986-62v110l-60 26V-38zM1214-62v110l60 26V-38z" fill="var(--brand-primary-light)"></path>
-        <path d="M974-42v72l-36 16v-74zM1226-42v72l36 16v-74z" fill="var(--brand-primary-pale)"></path>
-        <path d="M1002-46h196v78h-196z" fill="var(--brand-primary-pale)"></path>
-        <path d="M1100-44l74 37-74 37-74-37z" fill="var(--brand-primary)"></path>
-        <path d="M1100-24l34 17-34 17-34-17z" fill="var(--brand-accent-light)"></path>
-        <path d="M982 44h236l66 28v14l-66-28H982l-66 28V72z" fill="var(--brand-primary-pale)"></path>
-        <path d="M982-74h236l62 26v14l-62-26H982l-62 26v-14z" fill="var(--brand-primary-pale)"></path>
-      </g>
-      <g class="ink upstairs">
-        <g transform="translate(290 0)">
-          <path d="M986-306h228v232H986z" fill="var(--brand-primary-light)"></path>
-          <path d="M986-306v232l-60 26v-232zM1214-306v232l60 26v-232z" fill="var(--brand-primary-light)"></path>
-          <path d="M1004-270h88v176h-88zM1108-270h88v176h-88z" fill="var(--glass)"></path>
-          <path d="M974-256v158l-34 15v-158zM1226-256v158l34 15v-158z" fill="var(--glass)"></path>
-          <path d="M1004-182h88M1108-182h88M974-176l-34 14M1226-176l34 14"></path>
-          <path d="M978-316h244l66 28v14l-66-28H978l-66 28v-14z" fill="var(--brand-accent)"></path>
-          <path d="M974-334h252l70 29v18l-70-29H974l-70 29v-18z" fill="var(--brand-primary-pale)"></path>
-        </g>
-        <!-- the window beside it -->
-        <path d="M1694-262h96v182h-96z" fill="var(--glass)"></path>
-        <path d="M1694-172h96"></path>
-        <path d="M1678-286h128v24h-128zM1678-80h128v16h-128z" fill="#ddd3c0"></path>
-      </g>
-
-      <!-- step and sidewalk -->
-      <g class="ink">
-        <path d="M-10 504h1950v12H-10z" fill="#38433e"></path>
-        <path d="M1006 498h154v18h-154z" fill="url(#entry)"></path>
-        <path d="M-10 516h1950v50H-10z" fill="var(--sidewalk)"></path>
-        <path d="M300 516l-28 44M680 516l-13 44M960 516v44M1240 516l10 44M1640 516l29 44"></path>
-        <path d="M1622 506h234v22h-234z" fill="#dcd9d0"></path>
-        <path d="M1038 519h94l10 18h-114z" fill="#c99a62"></path>
-      </g>
-
-      <!-- the street tree, with its snapped branch -->
+      <!-- a street tree, down by 707 -->
       <g class="tree">
-        {tree.map(([d, w]) => <path d={d} stroke="#1c2622" stroke-width={w + 8}></path>)}
-        {tree.map(([d, w]) => <path d={d} stroke="#7d6653" stroke-width={w}></path>)}
-        <path d="M1530 566c6-28 34-40 70-40s66 12 74 40z" fill="#5a4334" stroke="#1c2622" stroke-width="4"></path>
-        <path d="M1752 34l4-30 9 13 11-15 0 21 12-3-17 26z" fill="#e0a565" stroke="#1c2622" stroke-width="4"></path>
+        {tree.map(([d, w]) => <path d={d} stroke="#10191a" stroke-width={w + 8}></path>)}
+        {tree.map(([d, w]) => <path d={d} stroke="#4b4a47" stroke-width={w}></path>)}
       </g>
     </svg>
 
@@ -248,18 +364,17 @@ const tree: [string, number][] = [
 
 <style>
   .scene {
-    --scene-h: max(430px, calc(100vw * 560 / 1920));
     position: relative;
     height: var(--scene-h);
   }
 
+  /* The corner of the building lands on the right edge of this box */
   .scene-inner {
     position: absolute;
     top: 0;
-    left: 50%;
+    right: 0;
     height: var(--scene-h);
-    aspect-ratio: 1920 / 560;
-    transform: translateX(-50%);
+    aspect-ratio: 1920 / 1410;
   }
 
   svg {
@@ -283,14 +398,46 @@ const tree: [string, number][] = [
     fill: none;
   }
 
-  .thin {
+  .thin,
+  .detail {
     stroke-width: 3;
   }
 
-  .mortar {
-    stroke: #6b2a1e;
-    stroke-width: 2;
-    stroke-opacity: 0.6;
+  .blinds {
+    stroke: #8fa9ac;
+    stroke-width: 2.5;
+  }
+
+  .beads,
+  .dots {
+    fill: none;
+    stroke: #c9566a;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 0 9;
+  }
+
+  .dots {
+    stroke: var(--brand-accent-light);
+    stroke-width: 8;
+    stroke-dasharray: 0 9;
+  }
+
+  .squares {
+    fill: none;
+    stroke: var(--brand-accent-light);
+    stroke-width: 12;
+    stroke-dasharray: 12 16;
+  }
+
+  .evening {
+    fill: #8397ad;
+    mix-blend-mode: multiply;
+  }
+
+  .spill {
+    fill: var(--lamp);
+    opacity: 0.55;
   }
 
   .shine {
@@ -355,9 +502,9 @@ const tree: [string, number][] = [
   .door-button {
     position: absolute;
     left: calc(1024 / 1920 * 100%);
-    top: calc(192 / 560 * 100%);
+    top: calc(1032 / 1410 * 100%);
     width: calc(122 / 1920 * 100%);
-    height: calc(304 / 560 * 100%);
+    height: calc(304 / 1410 * 100%);
     border: 0;
     background: none;
     cursor: pointer;
@@ -370,12 +517,13 @@ const tree: [string, number][] = [
   .door-note {
     position: absolute;
     left: calc(1158 / 1920 * 100%);
-    top: 30%;
+    bottom: calc(100 / 1410 * 100%);
     width: 232px;
     padding: 14px 16px 12px;
     border: var(--line);
     border-radius: 10px;
     background: var(--surface);
+    color: var(--text);
     font-size: 17px;
     line-height: 1.35;
   }
@@ -384,7 +532,7 @@ const tree: [string, number][] = [
     content: "";
     position: absolute;
     left: -11px;
-    top: 40px;
+    bottom: 72px;
     width: 16px;
     height: 16px;
     background: var(--surface);
@@ -398,32 +546,6 @@ const tree: [string, number][] = [
     align-items: center;
     min-height: 44px;
     font-weight: 700;
-  }
-
-  /* Below desktop, center on our door and window instead of the whole block */
-  @media (max-width: 899px) {
-    .scene-inner {
-      left: calc(50% + var(--scene-h) * -1272 / 560);
-      transform: none;
-    }
-  }
-
-  /* Small phones: line the door up with the left edge so it's never cut off */
-  @media (max-width: 400px) {
-    .scene-inner {
-      left: calc(var(--scene-h) * -992 / 560);
-      transform: none;
-    }
-
-    .door-note {
-      width: min(232px, calc(100vw - 142px));
-    }
-  }
-
-  @media (max-width: 899px) {
-    .upstairs {
-      display: none;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
