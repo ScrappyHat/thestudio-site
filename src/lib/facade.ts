@@ -453,6 +453,23 @@ export const truck = (() => {
   const fill = (d: string, color: string, extra = "") => `<path d="${at(d)}" fill="${color}" ${extra}/>`;
   const rule = (d: string, color: string, width: number, extra = "") => line(at(d), color, width, `stroke-linecap="round" stroke-linejoin="round" ${extra}`);
 
+  const [FRONT, REAR] = [155, 635];
+  // the opening and its wide squared flare, built outward from the hub so the wheel is always centered
+  const arch = (hub: number) => {
+    const side = (points: Point[]) => {
+      const pts = [...points.map(([x, h]): Point => [hub - x, h]), ...points.map(([x, h]): Point => [hub + x, h]).reverse()];
+      return pts.map(([x, h]) => `${n(x)} ${n(-h)}`);
+    };
+    const shape = (points: Point[]) => {
+      const [a, b, c, d, e, e2, d2, c2, b2, a2] = side(points);
+      return `M${a}L${b}Q${c} ${d}L${e}L${e2}L${d2}Q${c2} ${b2}L${a2}z`;
+    };
+    return (
+      `<path d="${shape([[95, 76], [76, 128], [66, 156], [42, 161], [20, 164]])}" fill="${bright}"/>` +
+      `<path d="${shape([[92, 74], [73, 123], [63, 150], [40, 155], [20, 157]])}" fill="${sheen}"/>` +
+      `<path d="${shape([[79, 72], [64, 116], [55, 141], [36, 146], [18, 148]])}" fill="#040506"/>`
+    );
+  };
   const wheel = (x: number) =>
     // all-terrain tire: shoulder blocks, sidewall, a hint of raised lettering
     `<circle cx="${x}" cy="-69" r="66" fill="#0a0c0d" stroke="#0a0c0d" stroke-width="6" stroke-dasharray="7.4 2.9"/>` +
@@ -515,14 +532,8 @@ export const truck = (() => {
       `<rect x="${x}" y="${n(-h * 0.92 - 4.5)}" width="48" height="7.500" rx="3.700" fill="${chrome}"/><rect x="${x + 2}" y="${n(-h * 0.92 - 4)}" width="44" height="2.500" rx="1.200" fill="#fff" opacity=".7"/>` +
       (i ? "" : `<circle cx="${x + 42}" cy="${n(-h * 0.92 - 0.8)}" r="1.900" fill="#6f7a7a"/>`)).join("") +
     // lower body, sill and the chrome strip along the doors
-    fill("254 82L566 82L562 72L250 72z", low) + fill("262 90L452 91L452 87L262 86zM460 91L556 92L555 88L460 87z", chrome) +
-    // wheel openings, then the wide squared flares
-    fill("72 64L80 100L92 135Q100 154 120 159L155 163L196 161Q212 158 220 142L243 92L246 60z", "#040506") +
-    fill("556 60L566 92L588 132Q600 154 616 160L640 164L690 164Q708 162 714 148L724 112L726 78L690 60L560 50z", "#040506") +
-    fill("70 98L79 128Q86 160 104 170Q120 176 150 177L198 176Q220 174 230 158L254 112L262 84L246 72L240 92L217 140Q208 157 194 159L155 161L121 157Q102 152 94 134L82 98L76 84z", sheen) +
-    fill("79 128Q86 160 104 170Q120 176 150 177L198 176Q220 174 230 158L254 112L250 112L226 154Q216 168 197 170L150 171Q122 170 108 164Q92 156 84 128z", bright) +
-    fill("552 84L562 102L580 138Q594 168 612 176Q622 180 642 180L702 180Q722 179 730 162L740 138L732 112L727 88L721 114L714 146Q707 160 690 161L640 161L618 157Q602 151 590 130L568 92L562 74z", sheen) +
-    fill("562 102L580 138Q594 168 612 176Q622 180 642 180L702 180Q722 179 730 162L740 138L735 138L724 158Q718 172 701 173L642 173Q624 173 615 169Q600 162 586 136L566 102z", bright) +
+    fill("254 82L566 82L562 72L250 72z", low) + fill("262 90L452 91L452 87L262 86zM460 91L543 92L541 88L460 87z", chrome) +
+    arch(FRONT) + arch(REAR) +
     // headlamp: clear on top, amber low at the back
     fill("22 208Q44 214 71 213L68 196Q62 180 50 172L26 177Q19 192 22 208z", "#cfd3c4") +
     fill("23 207Q44 213 70 212L69 205Q46 206 23 200z", "#f3f3e6") +
@@ -530,10 +541,10 @@ export const truck = (() => {
     rule("24 176L50 171Q63 180 69 197", seam, 2) +
     // front bumper: fog lamp seen from the side, chrome trim, chin
     fill("10 158L19 154Q28 138 29 122L20 116L12 122z", low) + fill("14 146L21 142L26 126L17 124z", chrome) +
-    fill("34 111L64 108L62 103L38 105z", chrome) + rule("30 116Q36 140 72 150", seam, 2) + rule("22 100Q40 96 70 92", sheen, 2) +
+    fill("34 111L64 108L62 103L38 105z", chrome) + rule("30 116Q36 136 74 146", seam, 2) + rule("22 100Q40 96 70 92", sheen, 2) +
     // rear bumper, its crease and the seam above it
-    fill("741 137L821 143L821 134Q820 128 814 126L738 119z", sheen) + fill("741 137L821 143L821 139L740 133z", bright) + rule("741 139L822 145", seam, 2.4) +
-    fill("727 90L806 104Q814 108 818 118L820 128Q820 108 803 98L726 78z", "#07090a") + rule("728 91L804 105", sheen, 1.8) +
+    fill("714 136L821 143L821 134Q820 128 814 126L720 118z", sheen) + fill("714 136L821 143L821 139L716 132z", bright) + rule("716 138L822 145", seam, 2.4) +
+    fill("727 90L806 104Q814 108 818 118L820 128Q820 108 803 98L728 78L728 90z", "#07090a") + rule("731 91L804 105", sheen, 1.8) +
     // tail lamp: red over clear, wrapping round
     fill("786 236L826 236Q833 234 832 226L829 206L794 207Q786 220 786 236z", "#a8242b") +
     fill("787 234L826 234L829 226L788 226z", "#dd5a5c") + rule("790 217L830 217", "#7c161d", 1.6) +
@@ -548,6 +559,6 @@ export const truck = (() => {
     `<rect x="258" y="-57" width="300" height="16" rx="7" fill="#0b0e10"/><rect x="262" y="-57" width="292" height="3.500" rx="1.700" fill="${sheen}"/>` +
     `<rect x="276" y="-50" width="264" height="8" fill="${chrome}"/><rect x="276" y="-50" width="264" height="2.500" fill="#f4f7f4"/><rect x="276" y="-44" width="264" height="2" fill="#7f8b8b"/>` +
     `</g>` +
-    wheel(155) + wheel(635)
+    wheel(FRONT) + wheel(REAR)
   );
 })();
