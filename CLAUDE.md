@@ -6,7 +6,7 @@ Reusable Astro starter template for ScrappyHat client marketing/branding website
 
 ## Stack
 
-- **Astro 6.x** (static output by default)
+- **Astro 7.x** (static output by default)
 - **Tailwind CSS v4** with inline `@theme` in `src/styles/global.css`
 - **React** — only for interactive islands (MobileNav, BookingModal, Accordion)
 - **Content Collections** with Zod schemas in `src/content.config.ts`
