@@ -46,6 +46,13 @@ import Storefront from "../ui/Storefront.astro";
     line-height: 1.45;
   }
 
+  /* Room for the bottom of the bay, which hangs above the cornice */
+  @media (max-width: 899px) {
+    .hero-wall {
+      padding-bottom: 76px;
+    }
+  }
+
   @media (max-width: 1180px) and (min-width: 900px) {
     .hero-paint {
       max-width: 600px;
