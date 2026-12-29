@@ -470,12 +470,14 @@ export const truck = (() => {
 
   return (
     `<ellipse cx="418" cy="1" rx="424" ry="13" fill="#0c1316" opacity=".65"/>` +
+    // everything above the axles rides a few inches over stock
+    `<g transform="translate(0 -13)">` +
     // underneath
     fill("150 92L640 92L640 46L560 40L250 40L150 46z", "#060809") +
     // the antenna sits on the far fender
     rule("206 240L200 322", "#0b0f10", 2) +
     // body
-    fill("12 120L10 165Q10 195 21 210Q30 224 50 232Q75 242 105 247Q150 252 195 253L226 249L298 317Q318 332 360 334Q480 338 680 336L750 332Q772 322 781 304L812 243Q832 238 832 226L826 180L821 165L815 122Q812 101 802 97L722 76L560 72L245 72L72 64Q45 71 32 88L20 100Q12 108 12 120z", body) +
+    fill("12 120L10 165Q10 195 21 210Q30 224 50 232Q75 242 105 247Q150 252 195 253L226 249L298 317Q318 332 360 334Q480 338 680 336L750 332Q772 322 781 304L812 243Q832 238 832 226L827 180L823 166L821 140Q820 108 803 98L726 78L560 72L245 72L72 64Q45 71 32 88L20 100Q12 108 12 120z", body) +
     // hood: a long flat top with a crease down to the lamp
     fill("22 211Q30 224 50 232Q75 242 105 247Q150 252 195 253L226 249L246 236Q205 243 160 239Q90 232 34 215z", bright) +
     fill("70 209Q130 226 246 227L250 217Q150 216 74 199z", sheen) +
@@ -506,7 +508,7 @@ export const truck = (() => {
     rule("258 231Q252 222 253 200L254 120L262 90", seam, 2.6) + rule("463 326L461 236L457 160L456 90", seam, 2.6) +
     rule("600 322Q612 312 620 296L642 242Q650 224 650 206L648 176", seam, 2.6) +
     // fuel door
-    `<rect x="700" y="-206" width="34" height="30" rx="5" fill="none" stroke="${seam}" stroke-width="2"/><path d="M702-175h30" stroke="${sheen}" stroke-width="1.6"/>` +
+    `<rect x="739" y="-203" width="31" height="29" rx="5" fill="none" stroke="${seam}" stroke-width="2"/><path d="M742-172.500h25" stroke="${sheen}" stroke-width="1.6"/>` +
     // handles: chrome bar over a dark cup, key lock on the front one
     [[408, 201], [580, 205]].map(([x, h], i) =>
       `<ellipse cx="${x + 24}" cy="${n(-h * 0.92)}" rx="25" ry="8.500" fill="${seam}"/><path d="M${x + 6} ${n(-h * 0.92 + 8)}q18 4 36 0" stroke="${sheen}" stroke-width="1.6" fill="none"/>` +
@@ -516,11 +518,11 @@ export const truck = (() => {
     fill("254 82L566 82L562 72L250 72z", low) + fill("262 90L452 91L452 87L262 86zM460 91L556 92L555 88L460 87z", chrome) +
     // wheel openings, then the wide squared flares
     fill("72 64L80 100L92 135Q100 154 120 159L155 163L196 161Q212 158 220 142L243 92L246 60z", "#040506") +
-    fill("556 60L566 92L588 132Q600 154 616 160L640 164L700 164Q720 162 727 148L734 122L732 80L690 70z", "#040506") +
+    fill("556 60L566 92L588 132Q600 154 616 160L640 164L690 164Q708 162 714 148L724 112L726 78L690 60L560 50z", "#040506") +
     fill("70 98L79 128Q86 160 104 170Q120 176 150 177L198 176Q220 174 230 158L254 112L262 84L246 72L240 92L217 140Q208 157 194 159L155 161L121 157Q102 152 94 134L82 98L76 84z", sheen) +
     fill("79 128Q86 160 104 170Q120 176 150 177L198 176Q220 174 230 158L254 112L250 112L226 154Q216 168 197 170L150 171Q122 170 108 164Q92 156 84 128z", bright) +
-    fill("552 84L562 102L580 138Q594 168 612 176Q622 180 642 180L712 180Q732 179 740 162L746 140L742 138L736 118L727 146Q719 160 700 161L640 161L618 157Q602 151 590 130L568 92L562 74z", sheen) +
-    fill("562 102L580 138Q594 168 612 176Q622 180 642 180L712 180Q732 179 740 162L746 140L741 140L734 158Q728 172 711 173L642 173Q624 173 615 169Q600 162 586 136L566 102z", bright) +
+    fill("552 84L562 102L580 138Q594 168 612 176Q622 180 642 180L702 180Q722 179 730 162L740 138L732 112L727 88L721 114L714 146Q707 160 690 161L640 161L618 157Q602 151 590 130L568 92L562 74z", sheen) +
+    fill("562 102L580 138Q594 168 612 176Q622 180 642 180L702 180Q722 179 730 162L740 138L735 138L724 158Q718 172 701 173L642 173Q624 173 615 169Q600 162 586 136L566 102z", bright) +
     // headlamp: clear on top, amber low at the back
     fill("22 208Q44 214 71 213L68 196Q62 180 50 172L26 177Q19 192 22 208z", "#cfd3c4") +
     fill("23 207Q44 213 70 212L69 205Q46 206 23 200z", "#f3f3e6") +
@@ -530,7 +532,8 @@ export const truck = (() => {
     fill("10 158L19 154Q28 138 29 122L20 116L12 122z", low) + fill("14 146L21 142L26 126L17 124z", chrome) +
     fill("34 111L64 108L62 103L38 105z", chrome) + rule("30 116Q36 140 72 150", seam, 2) + rule("22 100Q40 96 70 92", sheen, 2) +
     // rear bumper, its crease and the seam above it
-    rule("748 142L818 146", seam, 2.4) + fill("744 124L814 131L813 125L744 117z", sheen) + fill("738 82L800 98L806 100L738 88z", low) +
+    fill("741 137L821 143L821 134Q820 128 814 126L738 119z", sheen) + fill("741 137L821 143L821 139L740 133z", bright) + rule("741 139L822 145", seam, 2.4) +
+    fill("727 90L806 104Q814 108 818 118L820 128Q820 108 803 98L726 78z", "#07090a") + rule("728 91L804 105", sheen, 1.8) +
     // tail lamp: red over clear, wrapping round
     fill("786 236L826 236Q833 234 832 226L829 206L794 207Q786 220 786 236z", "#a8242b") +
     fill("787 234L826 234L829 226L788 226z", "#dd5a5c") + rule("790 217L830 217", "#7c161d", 1.6) +
@@ -544,8 +547,7 @@ export const truck = (() => {
     // running board: black tread, polished edge, rounded ends
     `<rect x="258" y="-57" width="300" height="16" rx="7" fill="#0b0e10"/><rect x="262" y="-57" width="292" height="3.500" rx="1.700" fill="${sheen}"/>` +
     `<rect x="276" y="-50" width="264" height="8" fill="${chrome}"/><rect x="276" y="-50" width="264" height="2.500" fill="#f4f7f4"/><rect x="276" y="-44" width="264" height="2" fill="#7f8b8b"/>` +
-    // the badge on the back pillar
-    `<text x="655" y="-222" font-size="9.500" font-style="italic" font-weight="700" letter-spacing=".4" textLength="33" lengthAdjust="spacingAndGlyphs" fill="${chrome}">LIMITED</text>` +
+    `</g>` +
     wheel(155) + wheel(635)
   );
 })();
