@@ -2,7 +2,9 @@
 import { Image } from "astro:assets";
 import storefront from "../../assets/storefront.jpg";
 import inside from "../../assets/inside.jpg";
-import paintings from "../../assets/paintings.jpg";
+import painting from "../../assets/painting.jpg";
+import chairs from "../../assets/chairs.jpg";
+import mug from "../../assets/mug.jpg";
 import { residents } from "../../data/residents";
 ---
 
@@ -16,7 +18,7 @@ import { residents } from "../../data/residents";
       </figure>
 
       <figure class="cell photo i">
-        <Image src={inside} alt="Inside, looking out to the street: a long wood table, tall front windows, a shiny tin ceiling and bright paintings along the wall." widths={[420, 800, 1200, 1546]} sizes="(min-width: 900px) 58vw, 92vw" />
+        <Image src={inside} alt="Inside, looking out to the street: a long wood table with a laptop and a mug on it, tall front windows, a tin ceiling and bright paintings on the wall." widths={[420, 800, 1200, 1800]} sizes="(min-width: 900px) 58vw, 92vw" />
       </figure>
 
       {residents.map((r, i) => (
@@ -34,12 +36,20 @@ import { residents } from "../../data/residents";
       </div>
 
       <figure class="cell photo c">
-        <Image src={paintings} alt="Five paintings on and against the wall, in reds, pink, blues and teal." widths={[360, 647]} sizes="(min-width: 900px) 40vw, 92vw" />
+        <Image src={painting} alt="A big abstract painting in teal, pink, yellow and black, in a black frame." widths={[420, 720, 980]} sizes="(min-width: 900px) 40vw, 92vw" />
       </figure>
 
       <div class="cell story b">
         <p>Dale Tucker opened it as an art studio in 2024. All the art is still here, and that’s intentional. It’s a creative space.</p>
       </div>
+
+      <figure class="cell photo k">
+        <Image src={chairs} alt="Two dark blue corduroy chairs by the front window, with a chess board, a little table and a flowered rug." widths={[420, 800, 1200, 1800]} sizes="(min-width: 900px) 58vw, 56vw" />
+      </figure>
+
+      <figure class="cell photo m">
+        <Image src={mug} alt="A desk with a green skull mug and a small keypad that says all work and no play, with the no crossed out." widths={[360, 720, 1200]} sizes="(min-width: 900px) 40vw, 60vw" />
+      </figure>
     </div>
   </div>
 </section>
@@ -57,6 +67,7 @@ import { residents } from "../../data/residents";
 
   .mosaic {
     display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 12px;
   }
 
@@ -67,6 +78,7 @@ import { residents } from "../../data/residents";
   }
 
   .cell:not(.photo) {
+    grid-column: 1 / -1;
     padding: 22px 22px 24px;
   }
 
@@ -83,12 +95,24 @@ import { residents } from "../../data/residents";
   }
 
   .a,
+  .i,
+  .c {
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 4;
+  }
+
+  .a,
   .c {
     aspect-ratio: 1 / 1;
   }
 
-  .i {
-    aspect-ratio: 5 / 4;
+  .k {
+    grid-column: span 3;
+    aspect-ratio: 6 / 5;
+  }
+
+  .m {
+    grid-column: span 2;
   }
 
   .story {
@@ -129,7 +153,7 @@ import { residents } from "../../data/residents";
   @media (min-width: 900px) {
     .mosaic {
       grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: clamp(400px, 40vw, 560px) minmax(250px, auto) minmax(clamp(320px, 32vw, 440px), auto);
+      grid-template-rows: clamp(400px, 40vw, 560px) minmax(250px, auto) minmax(clamp(320px, 32vw, 440px), auto) clamp(300px, 30vw, 420px);
       gap: 16px;
     }
 
@@ -166,5 +190,7 @@ import { residents } from "../../data/residents";
     .mosaic .h { grid-area: 2 / 8 / 3 / 13; }
     .mosaic .c { grid-area: 3 / 1 / 4 / 6; }
     .mosaic .b { grid-area: 3 / 6 / 4 / 13; }
+    .mosaic .k { grid-area: 4 / 1 / 5 / 8; }
+    .mosaic .m { grid-area: 4 / 8 / 5 / 13; }
   }
 </style>
