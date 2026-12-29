@@ -1,0 +1,27 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout title="Got it" description="Your note is on its way to the Studio." noindex={true} hideNav={true}>
+  <section class="thanks wrap">
+    <h1>Got it, thanks.</h1>
+    <p>Your note is on its way. <a href="/">Back to the Studio</a></p>
+  </section>
+</PageLayout>
+
+<style>
+  .thanks {
+    min-height: 60vh;
+    display: grid;
+    align-content: center;
+    gap: 18px;
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+  }
+
+  p {
+    font-size: var(--text-lg);
+  }
+</style>
