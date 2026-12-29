@@ -33,6 +33,10 @@ import * as art from "../../lib/facade";
           <stop offset="0" stop-color="#27424f" stop-opacity="0"></stop>
           <stop offset="1" stop-color="#27424f"></stop>
         </linearGradient>
+        <linearGradient id="into-evening-right" x1="3110" y1="0" x2="3780" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#27424f" stop-opacity="0"></stop>
+          <stop offset="1" stop-color="#27424f"></stop>
+        </linearGradient>
         <clipPath id="glass"><path d="M1166 64l56-8h340v364h-340l-56-20z"></path></clipPath>
         <clipPath id="door-hole"><path d="M1024 200h122v290h-122z"></path></clipPath>
         <clipPath id="half-clip"><path d="M979-1100h1000v1640H979z"></path></clipPath>
@@ -45,16 +49,18 @@ import * as art from "../../lib/facade";
       <g set:html={art.across} />
 
       <!-- sidewalk, curb, street -->
-      <path d="M-1500 506h4800v112h-4800z" fill="#6f7a7c"></path>
-      <path d="M-1230 512l-150 106M-870 512l-132 106M-510 512l-114 106M-110 512l-86 106M330 512l-60 106M690 512l-28 106M966 512v106M1244 512l20 106M1640 512l58 106M2040 512l98 106M2440 512l130 106M2840 512l160 106" stroke="#566265" stroke-width="3"></path>
-      <path d="M-1500 618h4800v15h-4800z" fill="#8b9492"></path>
-      <path d="M-1500 633h4800v600h-4800z" fill="#38464c"></path>
-      <path d="M-1500 633h4800v7h-4800z" fill="#27343a"></path>
+      <path d="M-1500 506h5400v112h-5400z" fill="#6f7a7c"></path>
+      <path d="M-1230 512l-150 106M-870 512l-132 106M-510 512l-114 106M-110 512l-86 106M330 512l-60 106M690 512l-28 106M966 512v106M1244 512l20 106M1640 512l58 106M2040 512l98 106M2440 512l130 106M2840 512l160 106M3240 512l190 106" stroke="#566265" stroke-width="3"></path>
+      <path d="M-1500 618h5400v15h-5400z" fill="#8b9492"></path>
+      <path d="M-1500 633h5400v600h-5400z" fill="#38464c"></path>
+      <path d="M-1500 633h5400v7h-5400z" fill="#27343a"></path>
 
-      <!-- next door, melting into the evening on very wide screens -->
+      <!-- next door, and both ends of the street melting into the evening on very wide screens -->
       <g set:html={art.nextDoor} />
       <path d="M-8000-1100h6562v2400h-6562z" fill="#27424f"></path>
       <path d="M-1440-1100h820v2400h-820z" fill="url(#into-evening)"></path>
+      <path d="M3110-1100h672v2400h-672z" fill="url(#into-evening-right)"></path>
+      <path d="M3780-1100h6000v2400h-6000z" fill="#27424f"></path>
 
       <!-- the building at dusk -->
       <g class="dusk">
@@ -151,11 +157,11 @@ import * as art from "../../lib/facade";
     height: var(--scene-h);
   }
 
-  /* The corner of the building lands on the right edge of this box */
+  /* The middle of the Studio (door plus window, x = 1285 in the drawing) sits mid-page */
   .scene-inner {
     position: absolute;
     top: 0;
-    right: 0;
+    left: calc(50% - var(--scene-h) * 1285 / 1720);
     height: var(--scene-h);
     aspect-ratio: 1920 / 1720;
   }
@@ -304,9 +310,30 @@ import * as art from "../../lib/facade";
   }
 
   /* Small screens: the 4Runner pulls up in front of the building */
-  @media (max-width: 999px) {
+  @media (max-width: 1239px) {
     .truck {
-      transform: translate(-612px, 138px);
+      transform: translate(-250px, 138px);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .truck {
+      transform: translate(-690px, 138px);
+    }
+  }
+
+  /* No room beside the door on a phone, so the note opens above it */
+  @media (max-width: 599px) {
+    .door-note {
+      left: calc(1285 / 1920 * 100%);
+      bottom: calc(655 / 1720 * 100%);
+      transform: translateX(-50%);
+    }
+
+    .door-note::before {
+      left: 32px;
+      bottom: -11px;
+      transform: rotate(-45deg);
     }
   }
 

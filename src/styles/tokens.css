@@ -57,6 +57,7 @@
 
   /* === LAYOUT === */
   --gutter: clamp(20px, 5vw, 72px);
+  --nav-h: 68px;
   --section: clamp(64px, 9vw, 128px);
 
   /* === MOTION === */

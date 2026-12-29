@@ -2,28 +2,37 @@
 import { navigation } from "../../data/navigation";
 ---
 
-<nav class="nav wrap" aria-label="Main">
-  <a href="/" class="nav-name">The Studio</a>
-  <ul class="nav-links" role="list">
-    {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-  </ul>
-</nav>
+<header class="bar">
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-name">The Studio</a>
+    <ul class="nav-links" role="list">
+      {navigation.map((item) => (
+        <li><a href={item.href} class:list={[item.button ? "sign-button sign-button--door nav-button" : "nav-link"]}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
 
 <style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: var(--line);
+    background: var(--surface);
+  }
+
   .nav {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 5;
-    max-width: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding-block: 14px;
-    color: var(--text-inv);
+    height: calc(var(--nav-h) - 3px);
+    padding-inline: var(--gutter);
   }
 
-  .nav a {
+  .nav-name,
+  .nav-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -31,7 +40,8 @@ import { navigation } from "../../data/navigation";
     text-decoration-color: transparent;
   }
 
-  .nav a:hover {
+  .nav-name:hover,
+  .nav-link:hover {
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
   }
@@ -39,29 +49,45 @@ import { navigation } from "../../data/navigation";
   .nav-name {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .nav-links {
     display: flex;
-    gap: clamp(16px, 3vw, 36px);
+    align-items: center;
+    gap: clamp(14px, 3vw, 36px);
     font-weight: 600;
   }
 
-  @media (max-width: 480px) {
-    .nav-links {
-      font-size: 16px;
-      gap: 15px;
-    }
+  .nav-button {
+    min-height: 44px;
+    padding: 6px 18px 8px;
+    font-size: 19px;
+    white-space: nowrap;
+  }
 
-    .nav-name {
-      font-size: 21px;
+  /* The place is the very next thing down the page, so it's the one to drop */
+  @media (max-width: 430px) {
+    .nav-links li:first-child {
+      display: none;
     }
   }
 
   @media (max-width: 350px) {
-    .nav-links li:first-child {
-      display: none;
+    .nav {
+      gap: 10px;
+    }
+
+    .nav-name {
+      font-size: 22px;
+    }
+
+    .nav-links {
+      gap: 12px;
+    }
+
+    .nav-button {
+      padding-inline: 13px;
     }
   }
 </style>

@@ -4,16 +4,17 @@ import Storefront from "../ui/Storefront.astro";
 
 <section class="hero">
   <div class="hero-words">
-    <h1>Ever want to get out of the house and work next to other people?</h1>
-    <p>We have a storefront in Walnut Hills. We’re thinking about opening it up a bit, kind of like a co-working spot. Would you use it?</p>
+    <h1>Want some company while you work?</h1>
+    <p>We work out of an old storefront in Walnut Hills. We’re thinking about sharing it, kind of like a <span>co-working</span> spot. <span>Would you come?</span></p>
     <a href="#say-hi" class="sign-button">Tell us you’re interested</a>
   </div>
   <div class="hero-building"><Storefront /></div>
 </section>
 
 <style>
+  /* The Studio's door and window stay in the middle of the page at every size */
   .hero {
-    --scene-h: min(178vw, 1000px);
+    --scene-h: min(152vw, 800px);
     position: relative;
     overflow: hidden;
     border-bottom: var(--line);
@@ -22,7 +23,7 @@ import Storefront from "../ui/Storefront.astro";
   }
 
   .hero-words {
-    padding: 100px var(--gutter) 44px;
+    padding: 44px var(--gutter);
     max-width: 720px;
   }
 
@@ -31,7 +32,7 @@ import Storefront from "../ui/Storefront.astro";
   }
 
   p {
-    margin: 22px 0 28px;
+    margin: 20px 0 26px;
     max-width: 30em;
     text-wrap: pretty;
     font-size: var(--text-lg);
@@ -39,54 +40,86 @@ import Storefront from "../ui/Storefront.astro";
     line-height: 1.45;
   }
 
+  p span {
+    white-space: nowrap;
+  }
+
   /* Room on the street for the truck */
   .hero-building {
     padding-bottom: calc(var(--scene-h) * 0.086);
   }
 
-  /*
-   * The scene grows to fill the first screen, so the Studio gets bigger with the window.
-   * The street always ends just past the two houses (0.714 of the scene's height beyond
-   * the building's corner); any extra width shows more of the block on the left.
-   */
-  @media (min-width: 1000px) {
+  /* In between: words in a short band on top, so the Studio still makes the first screen */
+  @media (min-width: 900px) and (max-width: 1239px) {
     .hero {
-      --scene-h: max(760px, min(63vw, 100svh - 84px, 1600px));
-      --past-corner: min(45vw, var(--scene-h) * 0.714);
-      padding-top: 84px;
+      --scene-h: clamp(480px, 100svh - var(--nav-h) - 250px, 800px);
+    }
+
+    .hero-words {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
+      align-items: center;
+      max-width: none;
+      padding-block: 32px 28px;
+    }
+
+    h1 {
+      grid-row: span 2;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    .hero-words a {
+      justify-self: start;
+    }
+  }
+
+  /*
+   * Wide screens: the whole scene scales like a picture, as big as the window allows,
+   * and the words sit in the sky past the building's corner.
+   */
+  @media (min-width: 1240px) {
+    .hero {
+      --scene-h: max(540px, min(46.2vw, 100svh - var(--nav-h) - 27px, 1600px));
+      padding-top: 24px;
     }
 
     .hero-building {
-      margin-right: var(--past-corner);
       padding-bottom: 0;
     }
 
     .hero-words {
       position: absolute;
       z-index: 2;
-      top: 84px;
+      top: 24px;
+      left: calc(50% + var(--scene-h) * 0.387);
       right: 0;
-      width: var(--past-corner);
       height: calc(var(--scene-h) * 0.6);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      max-width: none;
-      padding: 0 clamp(20px, 2.8vw, 72px) 0 clamp(28px, var(--scene-h) * 0.055, 90px);
+      max-width: calc(var(--scene-h) * 0.8);
+      padding: 0 clamp(20px, 2.4vw, 72px) 0 calc(var(--scene-h) * 0.05);
     }
 
     h1 {
-      font-size: clamp(42px, min(4.3vw, var(--scene-h) * 0.074), 118px);
+      font-size: calc(var(--scene-h) * 0.08);
     }
 
     p {
-      font-size: clamp(19px, var(--scene-h) * 0.0235, 34px);
+      margin: 0.8em 0 1.1em;
+      font-size: clamp(18px, var(--scene-h) * 0.0245, 36px);
+      line-height: 1.4;
     }
 
     .hero-words a {
-      font-size: clamp(21px, var(--scene-h) * 0.021, 30px);
-      padding: 0.6em 1.25em 0.7em;
+      min-height: 50px;
+      font-size: clamp(19px, var(--scene-h) * 0.022, 32px);
+      padding: 0.5em 1.2em 0.6em;
     }
   }
 </style>
