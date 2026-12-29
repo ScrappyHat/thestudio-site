@@ -7,3 +7,12 @@
   68% { opacity: 0.1; }
   80% { opacity: 0.6; }
 }
+
+/* The prints swing a little when the door opens */
+@keyframes sway {
+  0%, 100% { transform: rotate(0); }
+  18% { transform: rotate(5deg); }
+  40% { transform: rotate(-3.5deg); }
+  62% { transform: rotate(2deg); }
+  82% { transform: rotate(-0.8deg); }
+}

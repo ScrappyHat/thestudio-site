@@ -1,4 +1,6 @@
 ---
+import PrintArt from "./PrintArt.astro";
+
 /**
  * The drawn storefront at 705 East McMillan.
  * Scales so the door and bay window always stay in view; the ends crop off
@@ -6,11 +8,11 @@
  */
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const prints = [
-  { x: 962, fill: "var(--print-green)" },
-  { x: 1020, fill: "var(--print-pink)" },
-  { x: 1088, fill: "var(--print-orange)" },
-  { x: 1140, fill: "var(--print-teal)" },
-];
+  { x: 956, art: "green" },
+  { x: 1016, art: "pink" },
+  { x: 1086, art: "orange" },
+  { x: 1144, art: "teal" },
+] as const;
 ---
 
 <div class="scene">
@@ -77,35 +79,33 @@ const prints = [
         <path d="M930 120h270v310H930z" fill="#f4eedd"></path>
         <path d="M930 120h270v66H930z" fill="url(#tin)"></path>
         <path d="M930 392h270v40H930z" fill="url(#floor)"></path>
+        <path d="M1006 206l-58 186h116z" class="glow"></path>
+        <path d="M1128 206l-46 186h94z" class="glow"></path>
         <g class="ink thin">
           <path d="M930 392h270"></path>
-          <!-- table, laptop, mug, and a chair pulled out -->
-          <path d="M1086 352h22v-44h7v110h-7v-42h-15v42h-7z" fill="var(--print-teal)"></path>
-          <path d="M958 344h124v10H958z" fill="#d79b5f"></path>
-          <path d="M968 354v62M1072 354v62"></path>
-          <path d="M986 312h42l6 32h-42z" fill="#fff"></path>
-          <path d="M992 344h58" stroke-width="5"></path>
-          <path d="M1058 326h14v18h-14zM1072 330h6v8h-6" fill="var(--print-orange)"></path>
-          <path d="M1152 418v-60M1140 418h24M1152 372c-24-4-26-26-24-34 16 2 26 14 24 34zM1152 362c0-24 14-34 28-34 0 20-10 32-28 34z" fill="var(--print-green)"></path>
-        </g>
-        <g class="lamps">
-          <path d="M1008 206l-60 146h120z" class="glow"></path>
-          <path d="M1130 206l-52 146h104z" class="glow"></path>
-          <g class="ink thin">
-            <path d="M1008 120v66M1130 120v66"></path>
-            <path d="M988 208q20-42 40 0zM1110 208q20-42 40 0z" fill="var(--brand-primary-light)"></path>
-          </g>
+          <!-- table, laptop, mug -->
+          <path d="M946 346h112v10H946z" fill="#d79b5f"></path>
+          <path d="M956 356v58M1048 356v58"></path>
+          <path d="M970 314h40l6 32h-40z" fill="#fff"></path>
+          <path d="M976 346h54" stroke-width="5"></path>
+          <path d="M1048 332h6v8h-6" fill="none"></path>
+          <path d="M1034 328h14v18h-14z" fill="var(--print-orange)"></path>
+          <!-- a chair pulled out, and a plant -->
+          <path d="M1088 360h26v-48h8v104h-8v-46h-18v46h-8z" fill="var(--print-teal)"></path>
+          <path d="M1160 394c-2-20-22-22-26-36 18-2 28 12 26 36zM1160 394c0-26 10-40 24-44 4 20-6 36-24 44zM1160 394c-8-22-8-40 2-56 10 18 8 36-2 56z" fill="var(--print-green)"></path>
+          <path d="M1146 394h28l-4 24h-20z" fill="var(--print-pink)"></path>
         </g>
         <g class="ink thin">
-          {prints.map((p) => (
-            <>
-              <path d={`M${p.x + 6} 194v34M${p.x + 34} 194v34`} stroke-width="1.5"></path>
-              <rect x={p.x} y="228" width="40" height="52" fill="#fff"></rect>
-              <rect x={p.x + 7} y="236" width="26" height="34" fill={p.fill} stroke="none"></rect>
-            </>
-          ))}
+          <path d="M1006 120v66M1128 120v66"></path>
+          <path d="M986 208q20-42 40 0zM1108 208q20-42 40 0z" fill="var(--brand-primary-light)"></path>
         </g>
-        <path d="M1090 410l90-150M1120 418l70-116" class="shine"></path>
+        {prints.map((p, i) => (
+          <g class="print" style={`transform-origin:${p.x + 20}px 192px;--i:${i}`}>
+            <path d={`M${p.x + 6} 190v38M${p.x + 34} 190v38`} stroke="#1c2622" stroke-width="1.5"></path>
+            <g transform={`translate(${p.x} 228)`}><PrintArt art={p.art} /></g>
+          </g>
+        ))}
+        <path d="M942 300l48-80M1158 330l24-40" class="shine"></path>
       </g>
 
       <!-- bay window frame -->
@@ -194,16 +194,16 @@ const prints = [
       <g class="ink">
         <path d="M-10 504h1950v12H-10z" fill="#38433e"></path>
         <path d="M716 498h154v18H716z" fill="url(#entry)"></path>
-        <path d="M-10 516h1950v60H-10z" fill="var(--sidewalk)"></path>
-        <path d="M300 516l-40 60M680 516l-18 60M1180 516l14 60M1600 516l40 60"></path>
-        <path d="M752 520h88l8 14H744z" fill="#c99a62"></path>
+        <path d="M-10 516h1950v50H-10z" fill="var(--sidewalk)"></path>
+        <path d="M300 516l-28 44M680 516l-13 44M1180 516l10 44M1600 516l29 44"></path>
+        <path d="M748 519h94l10 18H738z" fill="#c99a62"></path>
       </g>
 
       <!-- street tree -->
       <g class="ink">
-        <path d="M1756 540c10-120 4-220-20-330l22-4c10 40 16 70 20 110 12-34 26-60 50-84l12 12c-36 50-50 120-46 296z" fill="#6d5442"></path>
+        <path d="M1752 536c12-120 6-226-18-336l24-4c10 44 17 78 21 118 10-44 24-88 44-122l18 8c-34 78-50 200-46 336z" fill="#6d5442"></path>
         <path d="M1660 176c-44-14-46-70-6-88 0-46 54-66 88-38 30-40 96-28 106 18 48-8 74 46 42 80 14 44-40 74-76 48-26 34-80 30-98-4-20 14-48 8-56-16z" fill="var(--print-green)"></path>
-        <path d="M1716 110q14 14 28 0M1796 90q14 14 28 0M1770 150q14 14 28 0M1840 130q12 12 24 0"></path>
+        <path d="M1700 128q8-16 22-14M1730 92q10-14 24-10M1794 84q12-12 26-6M1846 128q12-10 24-2M1776 150q10-14 26-10"></path>
       </g>
     </svg>
 
@@ -212,7 +212,7 @@ const prints = [
     </button>
 
     <div class="door-note" id="door-note" hidden>
-      <p><strong>Oh hey.</strong> We're not open to walk-ins, but we'd like to meet you. Leave a note and we'll sort out a time.</p>
+      <p><strong>Oh hey.</strong> We’re not open to walk-ins, but we’d like to meet you. Leave a note and we’ll sort out a time.</p>
       <a href="#say-hi">Leave a note</a>
     </div>
   </div>
@@ -223,14 +223,13 @@ const prints = [
     --scene-h: max(430px, calc(100vw * 560 / 1920));
     position: relative;
     height: var(--scene-h);
-    border-bottom: var(--line);
   }
 
   .scene-inner {
     position: absolute;
     top: 0;
     left: 50%;
-    height: 100%;
+    height: var(--scene-h);
     aspect-ratio: 1920 / 560;
     transform: translateX(-50%);
   }
@@ -310,6 +309,10 @@ const prints = [
     transition: transform var(--dur-slow) var(--ease-out);
   }
 
+  .is-open .print {
+    animation: sway 1.8s ease-in-out calc(0.15s + var(--i) * 0.07s);
+  }
+
   .is-open .door {
     transform: skewY(9deg) scaleX(0.24);
   }
@@ -385,7 +388,8 @@ const prints = [
       transition: none;
     }
 
-    .glow {
+    .glow,
+    .is-open .print {
       animation: none;
     }
   }

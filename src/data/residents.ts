@@ -1,15 +1,13 @@
 export const residents = [
   {
     name: "Scrappy Hat",
-    who: "Adam Tucker and Jake Smierciak",
-    what: "They build software with startup founders.",
+    about: "Home base for Adam Tucker and Jake Smierciak, who build software with startup founders.",
     href: "https://scrappyhat.com",
     link: "scrappyhat.com",
   },
   {
     name: "Marigold Birth Collective",
-    who: "Brittney Smierciak and Courtney Tucker",
-    what: "Doula care and birth education for families around Cincinnati.",
+    about: "Home base for Brittney Smierciak and Courtney Tucker, who do doula care and birth education around Cincinnati.",
     href: "https://marigoldbirthcollective.com",
     link: "marigoldbirthcollective.com",
   },

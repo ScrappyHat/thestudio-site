@@ -20,15 +20,15 @@ const wants = [
 <section id="say-hi" class="say-hi">
   <div class="wrap layout">
     <div class="intro">
-      <h2>Tell us you're interested</h2>
-      <p>Nothing's set yet. We're just seeing who's out there and what would be useful.</p>
-      <p>Fill in the blanks and it'll open as an email for you to send. This page doesn't save anything.</p>
+      <h2>Tell us you’re interested</h2>
+      <p>It’s not a co-working space yet. We’re just seeing who’d be into it.</p>
+      <p>Fill in the blanks and it’ll open as an email for you to send. This page doesn’t save anything.</p>
     </div>
 
     <div class="note" data-note data-email={site.email}>
       <span class="tape" aria-hidden="true"></span>
       <p class="line">
-        Hi, I'm
+        Hi, I’m
         <input type="text" name="name" aria-label="Your name" placeholder="your name" autocomplete="name" maxlength="80" />
       </p>
       <p class="line">
@@ -38,8 +38,8 @@ const wants = [
         </select>
       </p>
       <p class="line">
-        I'd like to
-        <select name="wants" aria-label="What you'd like to do">
+        I’d like to
+        <select name="wants" aria-label="What you’d like to do">
           {wants.map((w) => <option>{w}</option>)}
         </select>
       </p>
@@ -47,9 +47,9 @@ const wants = [
         <span>Anything else? (optional)</span>
         <textarea name="more" rows="2" maxlength="800"></textarea>
       </label>
-      <a class="sign-button sign-button--door" data-send href={`mailto:${site.email}?subject=${encodeURIComponent("I'm interested in the Studio")}`}>Open it in my email</a>
+      <a class="sign-button sign-button--door" data-send href={`mailto:${site.email}?subject=${encodeURIComponent("I’m interested in the Studio")}`}>Open it in my email</a>
       <p class="direct">
-        Or write to <a href={`mailto:${site.email}`}>{site.email}</a>{" "}
+        Nothing opened? Write to <a href={`mailto:${site.email}`}>{site.email}</a>{" "}
         <button type="button" data-copy hidden>Copy address</button>
         <span class="sr-only" role="status" data-status></span>
       </p>

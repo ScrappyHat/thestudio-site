@@ -6,8 +6,8 @@ import Storefront from "../ui/Storefront.astro";
   <div class="hero-wall wrap">
     <div class="hero-paint">
       <h1>Ever want to get out of the house and work next to other people?</h1>
-      <p>We have a storefront in Walnut Hills. We're thinking about opening it up a bit, kind of like a co-working spot. Would you use it?</p>
-      <a href="#say-hi" class="sign-button">Tell us you're interested</a>
+      <p>We have a storefront in Walnut Hills. We’re thinking about opening it up a bit, kind of like a co-working spot. Would you use it?</p>
+      <a href="#say-hi" class="sign-button">Tell us you’re interested</a>
     </div>
   </div>
   <Storefront />
@@ -17,8 +17,9 @@ import Storefront from "../ui/Storefront.astro";
   .hero {
     position: relative;
     overflow: hidden;
+    border-bottom: var(--line);
     background-color: var(--brick);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='96'%3E%3Cg fill='%237f3426' fill-opacity='.55'%3E%3Cpath d='M64 0h64v24H64zM32 72h64v24H32zM160 24h32v24h-32zM0 24h32v24H0z'/%3E%3C/g%3E%3Cg fill='%23a24a37' fill-opacity='.6'%3E%3Cpath d='M128 48h64v24h-64z'/%3E%3C/g%3E%3Cpath d='M0 0h192M0 24h192M0 48h192M0 72h192M0 0v24M64 0v24M128 0v24M32 24v24M96 24v24M160 24v24M0 48v24M64 48v24M128 48v24M32 72v24M96 72v24M160 72v24' stroke='%236b2a1e' stroke-opacity='.6' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='96'%3E%3Cg fill='%237f3426' fill-opacity='.55'%3E%3Cpath d='M64 0h64v24H64zM32 72h64v24H32zM160 24h32v24h-32zM0 24h32v24H0z'/%3E%3C/g%3E%3Cg fill='%23a24a37' fill-opacity='.6'%3E%3Cpath d='M128 48h64v24h-64z'/%3E%3C/g%3E%3Cpath transform='translate(1 1)' d='M0 0h192M0 24h192M0 48h192M0 72h192M0 0v24M64 0v24M128 0v24M32 24v24M96 24v24M160 24v24M0 48v24M64 48v24M128 48v24M32 72v24M96 72v24M160 72v24' stroke='%236b2a1e' stroke-opacity='.6' stroke-width='2' fill='none'/%3E%3C/svg%3E");
   }
 
   .hero-wall {

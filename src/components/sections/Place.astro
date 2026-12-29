@@ -3,12 +3,20 @@ import { Image } from "astro:assets";
 import storefront from "../../assets/storefront.jpg";
 import entry from "../../assets/entry-tile.jpg";
 import diamond from "../../assets/diamond.jpg";
+import PrintArt from "../ui/PrintArt.astro";
 import { residents } from "../../data/residents";
+// Hung like a small gallery wall: mixed sizes, a little off the grid
+const wall = [
+  { art: "green", x: 2, y: 4, scale: 2.4 },
+  { art: "pink", x: 110, y: 2, scale: 1.3 },
+  { art: "orange", x: 116, y: 79, scale: 1 },
+  { art: "teal", x: 174, y: 14, scale: 2 },
+] as const;
 ---
 
 <section id="place" class="place">
   <div class="wrap">
-    <h2>It's an old storefront with big windows and a red door.</h2>
+    <h2>It’s an old storefront with big windows and a red door.</h2>
 
     <div class="mosaic">
       <figure class="cell photo a">
@@ -16,7 +24,12 @@ import { residents } from "../../data/residents";
       </figure>
 
       <div class="cell story b">
-        <p>Dale Tucker opened it as an art studio in 2024. Now a couple of small businesses work out of it too.</p>
+        <p>Dale Tucker opened it as an art studio in 2024. All the art is still here, and that’s intentional. It’s a creative space.</p>
+        <svg viewBox="0 0 256 134" aria-hidden="true" focusable="false">
+          {wall.map((p) => (
+            <g transform={`translate(${p.x} ${p.y}) scale(${p.scale})`}><PrintArt art={p.art} /></g>
+          ))}
+        </svg>
       </div>
 
       <figure class="cell photo c">
@@ -34,16 +47,15 @@ import { residents } from "../../data/residents";
       {residents.map((r, i) => (
         <article class:list={["cell", "resident", i ? "f" : "e"]}>
           <h3>{r.name}</h3>
-          <p>{r.what}</p>
-          <p class="who">{r.who}</p>
+          <p>{r.about}</p>
           <a href={r.href}>{r.link}</a>
         </article>
       ))}
 
       <div class="cell you h">
         <h3>And maybe you?</h3>
-        <p>If you're building something, run a place nearby, or just work alone too much, we'd like to know you.</p>
-        <a href="#say-hi">Tell us you're interested</a>
+        <p>If you’re building something, run a place nearby, or just work alone too much, we’d like to know you.</p>
+        <a href="#say-hi">Tell us you’re interested</a>
       </div>
     </div>
   </div>
@@ -77,8 +89,13 @@ import { residents } from "../../data/residents";
     padding: 22px 22px 24px;
   }
 
+  .photo {
+    position: relative;
+  }
+
   .photo :global(img) {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -95,14 +112,21 @@ import { residents } from "../../data/residents";
   }
 
   .story {
-    display: flex;
-    align-items: end;
+    display: grid;
+    gap: 20px;
     background: var(--brand-primary-light);
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--text-xl);
     line-height: 1.2;
     text-wrap: balance;
+  }
+
+  .story svg {
+    order: -1;
+    width: 100%;
+    max-width: 270px;
+    overflow: visible;
   }
 
   .tin {
@@ -135,11 +159,6 @@ import { residents } from "../../data/residents";
     background: var(--surface);
   }
 
-  .who {
-    margin-top: 6px;
-    color: var(--text-soft);
-  }
-
   .resident a,
   .you a {
     display: inline-flex;
@@ -158,13 +177,25 @@ import { residents } from "../../data/residents";
   @media (min-width: 900px) {
     .mosaic {
       grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: 200px 210px 270px 260px;
+      grid-template-rows: minmax(250px, auto) 210px minmax(250px, auto) minmax(250px, auto);
       gap: 16px;
     }
 
     .mosaic .cell {
       aspect-ratio: auto;
       min-height: 0;
+    }
+
+    .mosaic .story {
+      grid-template-columns: 1fr 42%;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 28px;
+    }
+
+    .story svg {
+      order: 0;
+      max-width: none;
     }
 
     .mosaic .you {
