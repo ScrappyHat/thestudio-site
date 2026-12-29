@@ -405,41 +405,69 @@ export const tree = (() => {
   return `<ellipse cx="562" cy="582" rx="74" ry="12" fill="#3a302a"/>` + limbs.join("");
 })();
 
-/** A black 2012 4Runner. Front bumper at 0, rear at 830, tires on y = 0. Wheels are stock-ish until we have photos. */
+/** A black 2012 4Runner on bronze wheels. Front bumper at 0, rear at 830, tires on y = 0. */
 export const truck = (() => {
-  const body = "#14181a";
+  const body = "#13171a";
+  const sheen = "#2c363b";
+  const bright = "#55656d";
+  const chrome = "#c3cccb";
+  const trim = "#090b0c";
   const wheel = (x: number) =>
-    `<circle cx="${x}" cy="-72" r="72" fill="#0a0c0d"/><circle cx="${x}" cy="-72" r="70" fill="none" stroke="#24292b" stroke-width="5" stroke-dasharray="9 7"/>` +
-    `<circle cx="${x}" cy="-72" r="45" fill="#24292b"/>` +
-    times(6, (i) => `<path d="M${x - 7}-78l-4-36h22l-4 36z" fill="#6f797c" transform="rotate(${i * 60} ${x} -72)"/>`) +
-    `<circle cx="${x}" cy="-72" r="44" fill="none" stroke="#7f898b" stroke-width="4"/><circle cx="${x}" cy="-72" r="11" fill="#3b4346"/>`;
+    // all-terrain tire: chunky tread, then the sidewall
+    `<circle cx="${x}" cy="-72" r="69" fill="#0b0d0e" stroke="#0b0d0e" stroke-width="6" stroke-dasharray="8.5 3.5"/>` +
+    `<circle cx="${x}" cy="-72" r="65" fill="#191d1f"/><circle cx="${x}" cy="-72" r="57" fill="none" stroke="#2b3134" stroke-width="3" stroke-dasharray="26 9"/>` +
+    // the wheel: a ring of short slots around a deep center
+    `<circle cx="${x}" cy="-72" r="46" fill="#4b382e"/><circle cx="${x}" cy="-72" r="43" fill="#775a4a"/>` +
+    times(20, (i) => `<rect x="${x - 2.7}" y="-111" width="5.4" height="12.5" rx="2.4" fill="#1b1614" transform="rotate(${i * 18} ${x} -72)"/>`) +
+    `<circle cx="${x}" cy="-72" r="24" fill="#5a4338"/><path d="M${x - 24}-72a24 24 0 0 1 48 0a24 19 0 0 0-48 0z" fill="#47342a"/>` +
+    times(6, (i) => `<circle cx="${x}" cy="-87" r="2.6" fill="#221a16" transform="rotate(${i * 60 + 30} ${x} -72)"/>`) +
+    `<circle cx="${x}" cy="-72" r="9.5" fill="#775a4a"/><circle cx="${x}" cy="-71" r="7" fill="#5b4437"/>` +
+    `<path d="M${x - 40}-88a43 43 0 0 1 32-26" fill="none" stroke="#a98468" stroke-width="3" stroke-linecap="round"/>`;
+  // squared-off wheel openings with a flare around them
+  const arch = (x: number) =>
+    `<path d="M${x - 104}-62L${x - 92}-118Q${x - 82}-156 ${x - 46}-162L${x + 40}-164Q${x + 72}-162 ${x + 86}-130L${x + 112}-62z" fill="${sheen}"/>` +
+    `<path d="M${x - 104}-62L${x - 92}-118Q${x - 82}-156 ${x - 46}-162L${x + 40}-164Q${x + 72}-162 ${x + 86}-130L${x + 89}-124Q${x + 70}-155 ${x + 40}-157L${x - 46}-155Q${x - 76}-150 ${x - 85}-114L${x - 96}-62z" fill="${bright}"/>` +
+    `<path d="M${x - 88}-50L${x - 78}-110Q${x - 70}-142 ${x - 42}-147L${x + 36}-149Q${x + 60}-147 ${x + 72}-122L${x + 92}-50z" fill="#050607"/>`;
   return (
     `<ellipse cx="415" cy="2" rx="425" ry="15" fill="#10181b" opacity=".6"/>` +
-    // underneath
-    box(80, -76, 660, 34, "#080a0b") + `<circle cx="152" cy="-76" r="88" fill="#080a0b"/><circle cx="635" cy="-76" r="88" fill="#080a0b"/>` +
-    // body
-    `<path d="M10-92L6-150Q6-196 24-206L60-218Q150-234 236-236L322-306Q334-318 356-319L664-321Q700-321 716-306L772-232Q786-222 788-196L792-132 826-122 824-78 790-64H716Q712-162 635-162T554-62H234Q230-162 152-162T72-64L30-68Q12-72 10-92z" fill="${body}"/>` +
-    // sheen on the hood, shoulder and roof
-    `<path d="M26-204Q150-232 238-233L250-226Q130-222 24-190z" fill="#4c5b62"/>` +
-    `<path d="M30-184Q300-206 780-206L782-196Q300-196 26-172z" fill="#333e43"/>` +
-    `<path d="M340-314Q350-317 664-317 694-317 706-304L690-308H350z" fill="#55656c"/>` +
-    `<path d="M246-92H540L544-78H244z" fill="#2a3235"/>` +
-    // glass
-    `<path d="M262-236L332-300Q338-304 350-304H438V-228H262z" fill="#51666f"/><path d="M452-304H556L584-228H452z" fill="#4a5f68"/><path d="M596-304H672Q690-304 698-294L744-230H622z" fill="#43565f"/>` +
-    `<path d="M300-262l42-42h40l-74 76h-42z" fill="#8398a0" opacity=".55"/><path d="M500-304h34l-68 76h-14v-20z" fill="#8398a0" opacity=".4"/>` +
-    `<path d="M272-236h28v-24q-22 0-28 14z" fill="${body}"/>` +
-    // roof rails
-    `<path d="M370-326q6-10 18-10h262q14 0 20 10" fill="none" stroke="#6d797d" stroke-width="6" stroke-linecap="round"/><path d="M446-334v12M576-334v12" stroke="#6d797d" stroke-width="6"/>` +
-    // doors and handles
-    line("M258-226Q246-150 262-84M445-300V-84M590-226Q604-190 566-150", "#000", 3) +
-    `<path d="M392-190h34M528-192h34" stroke="#5f6d72" stroke-width="7" stroke-linecap="round"/>` +
-    // arches
-    `<path d="M62-70Q60-172 152-172T244-70" fill="none" stroke="#2b3437" stroke-width="11"/><path d="M544-70Q542-172 635-172T726-70" fill="none" stroke="#2b3437" stroke-width="11"/>` +
-    // lights and bumpers
-    `<path d="M15-182Q34-194 78-196L66-172 13-163z" fill="#b9c6c4"/><path d="M60-194l18-2-12 24-10 1z" fill="#d58a3f"/>` +
-    `<path d="M764-222Q782-218 786-190L788-142H766z" fill="#a3262c"/><path d="M772-184h14l1 16h-15z" fill="#e8b0a0"/>` +
-    `<path d="M6-126H66L62-104H8z" fill="#2b3437"/><path d="M734-122H826L825-104H732z" fill="#2b3437"/>` +
-    box(236, -66, 316, 11, "#394346", 'rx="5"') +
-    wheel(152) + wheel(635)
+    box(90, -84, 610, 34, "#050607") +
+    // body: long flat hood, upright cabin, square tail
+    `<path d="M8-88L4-112L2-150Q2-176 14-200Q20-212 42-217Q120-238 204-246L304-304Q318-313 344-314L730-311Q774-309 790-298L822-222Q829-206 828-180L824-96Q822-82 806-78L738-68H92L30-64Q14-68 8-88z" fill="${body}"/>` +
+    // light along the hood, the fender, the shoulder and the roof edge
+    `<path d="M20-206Q26-212 44-216Q122-237 205-245L262-240Q240-232 200-231Q110-226 24-198z" fill="${bright}"/>` +
+    `<path d="M74-190Q170-212 262-208L820-204L826-190L262-194Q160-196 72-176z" fill="${sheen}"/>` +
+    `<path d="M306-303Q320-312 344-313L730-310Q772-308 788-297L770-300Q600-304 344-304Q322-304 306-296z" fill="${bright}"/>` +
+    `<path d="M282-150L462-146V-104L276-108zM478-146L560-148L536-104H478z" fill="${sheen}" opacity=".75"/>` +
+    // spoiler
+    `<path d="M744-309Q788-309 806-300L812-290L782-292z" fill="#262f33"/>` +
+    // windshield edge and glass, tinted dark
+    `<path d="M210-245L306-300L316-300L262-240z" fill="#4f626b"/>` +
+    `<path d="M270-229L310-284Q318-295 336-296H452Q458-296 458-289L462-229z" fill="#27343a"/>` +
+    `<path d="M487-229V-289Q487-296 494-296H590Q600-296 605-287L632-229z" fill="#232f35"/>` +
+    `<path d="M692-233Q684-233 681-240L648-287Q643-296 654-296H738Q748-296 753-288L783-243Q788-233 776-233z" fill="#202b30"/>` +
+    `<path d="M300-229L358-296H400L342-229zM487-262L518-296H548L490-229H487zM668-258L700-296H722L684-240z" fill="#6d838d" opacity=".5"/>` +
+    box(597, -296, 6, 67, body, 'transform="rotate(-6 600 -262)"') +
+    `<path d="M268-228H634" stroke="#3b474c" stroke-width="3"/>` +
+    // door gaps
+    line("M262-238Q246-196 254-84M472-300V-84M640-229Q660-190 640-160Q612-146 588-84", trim, 3) +
+    // silver roof rails
+    `<path d="M408-314Q414-329 436-330L716-327Q730-326 738-312H722L712-319L460-321L444-314z" fill="#a9b5b7"/><path d="M412-318Q418-329 436-330L716-327L726-324L440-325z" fill="#dbe2e0"/>` +
+    // antenna, mirror
+    line("M196-246L190-318", "#0c0f10", 2.4) +
+    `<path d="M272-236Q270-262 292-264L312-262Q320-260 319-246L316-230Q296-224 276-230z" fill="#0c0f11"/><path d="M276-252Q280-262 294-262L312-260L314-253Q294-256 276-248z" fill="${bright}"/>` + box(280, -243, 18, 6, chrome) +
+    // chrome handles, door strip
+    [424, 604].map((x) => box(x - 4, -196, 44, 15, trim, 'rx="7"') + box(x, -193, 36, 7, chrome, 'rx="3.5"')).join("") +
+    `<path d="M258-88L564-88L560-81H258z" fill="${chrome}"/>` +
+    arch(155) + arch(635) +
+    // headlight: clear in front, amber behind
+    `<path d="M14-200Q34-208 72-206L66-182Q54-166 34-163L10-168Q8-186 14-200z" fill="#d9ddd0"/><path d="M42-200L70-203L64-182Q56-172 42-168z" fill="#e0813a"/><path d="M14-198Q34-205 70-204L69-200Q36-202 13-194z" fill="#fff" opacity=".7"/>` +
+    // bumpers
+    `<path d="M3-128L58-122L54-112L4-116z" fill="${sheen}"/><path d="M6-94L48-90L46-85L8-88z" fill="#8f9b9d"/>` +
+    `<path d="M744-122L826-126L825-116L742-112z" fill="${sheen}"/>` +
+    // tail light: red over clear
+    `<path d="M790-218L823-220Q831-206 829-190L789-188z" fill="#b32a30"/><path d="M789-188L829-190L826-166Q814-160 806-164z" fill="#dccfc6"/><path d="M790-216L823-218L825-213L790-210z" fill="#e2666a"/>` +
+    // running board
+    `<path d="M256-68H556Q564-68 562-60L558-50H262Q252-50 252-60z" fill="#0c0f10"/><path d="M268-60H552L548-51H270z" fill="${chrome}"/><path d="M268-60H552L551-57H269z" fill="#f0f3ef"/>` +
+    wheel(155) + wheel(635)
   );
 })();
