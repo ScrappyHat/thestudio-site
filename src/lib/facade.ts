@@ -41,18 +41,20 @@ const sash = (x: number, y: number, w: number, h: number, blinds = 0.5) => {
   const mid = y + h * 0.48;
   return (
     box(x, y, w, h, DARK) +
+    box(x + 4, y + 4, w - 8, h - 7, PANEL) + box(x + 6, y + 7, w - 12, h - 12, DARK) +
     box(x + 8, y + 9, w - 16, h - 16, GLASS) +
     times(Math.floor((h * blinds) / 8), (i) => box(x + 8, y + 12 + i * 8, w - 16, 4.6, "var(--blind)")) +
     poly([[x + w - 8, mid + 8], [x + w - 8, y + h - 34], [x + 8 + w * 0.3, y + h - 7], [x + 8, y + h - 7], [x + 8, y + h - 40]], "var(--sky-in-glass)") +
-    box(x + 5, mid, w - 10, 8, TRIM) +
-    box(x + 5, mid + 8, w - 10, 3, SHADE) +
+    box(x + 8, mid, w - 16, y + h - 7 - mid, SHADE, 'opacity=".55"') +
+    box(x + 5, mid, w - 10, 7, PANEL) +
+    box(x + 5, mid + 7, w - 10, 4, SHADE) +
     box(x + 8, y + 9, w - 16, 6, SHADE)
   );
 };
 
 // ---------------------------------------------------------------- the bay
 
-const BAY = { mid: 1312, front: 136, side: 224, drop: 30 };
+const BAY = { mid: 1312, front: 144, side: 224, drop: 30 };
 const course = (y: number, h: number, out: number, fill: string) => {
   const { mid, front, side, drop } = BAY;
   const f = front + out / 2;
@@ -67,6 +69,20 @@ const course = (y: number, h: number, out: number, fill: string) => {
     line(`M${mid - s} ${y + drop + 1}L${mid - f} ${y + 1}H${mid + f}L${mid + s} ${y + drop + 1}`, LIGHT, 2)
   );
 };
+/** One face of a moulding that wraps the bay, running from one edge to the next */
+const wrap = (y1: number, out1: number, y2: number, out2: number, fill: string) => {
+  const { mid, front, side, drop } = BAY;
+  const edge = (y: number, out: number): Point[] => [
+    [mid - side - out, y + drop + out * 0.45], [mid - front - out / 2, y], [mid + front + out / 2, y], [mid + side + out, y + drop + out * 0.45],
+  ];
+  const [a, b] = [edge(y1, out1), edge(y2, out2)];
+  return poly([...a, ...b.reverse()], fill) + poly([a[2], a[3], b[0], b[1]], SHADE);
+};
+const wrapLight = (y: number, out: number) => {
+  const { mid, front, side, drop } = BAY;
+  const end = y + drop + out * 0.45;
+  return line(`M${mid - side - out} ${n(end)}L${mid - front - out / 2} ${y}H${mid + front + out / 2}L${mid + side + out} ${n(end)}`, LIGHT, 2.4);
+};
 /** A shape on an angled side, from a to b where 0 is the front corner and 1 is the wall */
 const onSide = (dir: 1 | -1, a: number, b: number, y1: number, y2: number, fill: string) => {
   const { mid, front, side, drop } = BAY;
@@ -76,49 +92,58 @@ const onSide = (dir: 1 | -1, a: number, b: number, y1: number, y2: number, fill:
 const diamond = (x: number, y: number, w: number, h: number, fill: string) =>
   poly([[x, y - h], [x + w, y], [x, y + h], [x - w, y]], fill);
 
-const bayFloor = (top: number, sill: number, panelTop: number, panelBottom: number, blinds: number) => {
+const bayFloor = (top: number, sill: number, panelTop: number, panelBottom: number, blinds: number, gem: number) => {
   const { mid } = BAY;
   const midPanel = (panelTop + panelBottom) / 2;
+  const half = (panelBottom - panelTop) / 2;
+  const middle = top + (sill - top) * 0.48;
   const side = (dir: 1 | -1) =>
-    onSide(dir, 0.2, 0.84, top + 6, sill, DARK) +
-    onSide(dir, 0.32, 0.72, top + 14, sill - 8, GLASS) +
-    times(Math.floor(((sill - top) * blinds) / 8), (i) => onSide(dir, 0.32, 0.72, top + 18 + i * 8, top + 22.6 + i * 8, "var(--blind)")) +
-    onSide(dir, 0.26, 0.78, (top + sill) / 2 - 4, (top + sill) / 2 + 4, TRIM) +
-    onSide(dir, 0.18, 0.84, panelTop, panelBottom, PANEL) +
-    onSide(dir, 0.18, 0.84, panelTop, panelTop + 4, SHADE);
+    // flat posts either side of the window, each with a sunken panel
+    onSide(dir, 0.05, 0.19, top + 14, sill - 10, PANEL) + onSide(dir, 0.05, 0.19, top + 14, top + 18, SHADE) +
+    onSide(dir, 0.83, 0.96, top + 14, sill - 10, PANEL) + onSide(dir, 0.83, 0.96, top + 14, top + 18, SHADE) +
+    onSide(dir, 0.02, 0.22, top - 4, top + 4, PANEL) + onSide(dir, 0.8, 0.99, top - 4, top + 4, PANEL) +
+    onSide(dir, 0.25, 0.78, top + 2, sill, DARK) + onSide(dir, 0.28, 0.75, top + 6, sill - 3, PANEL) +
+    onSide(dir, 0.31, 0.72, top + 10, sill - 7, GLASS) +
+    times(Math.floor(((sill - top) * blinds) / 8), (i) => onSide(dir, 0.31, 0.72, top + 14 + i * 8, top + 18.6 + i * 8, "var(--blind)")) +
+    onSide(dir, 0.31, 0.72, middle, sill - 7, SHADE) + onSide(dir, 0.28, 0.75, middle, middle + 7, PANEL) +
+    onSide(dir, 0.16, 0.86, panelTop, panelBottom, PANEL) + onSide(dir, 0.16, 0.86, panelTop, panelTop + 4, SHADE) +
+    onSide(dir, 0.16, 0.86, panelBottom, panelBottom + 2.5, LIGHT);
   return (
-    course(top - 26, panelBottom + 14 - top + 26, 0, TRIM) +
+    course(top - 30, panelBottom + 14 - top + 30, 0, TRIM) +
     side(-1) +
     side(1) +
-    onSide(1, 0, 1, top - 26, panelBottom + 14, SHADE) +
-    sash(mid - 108, top, 102, sill - top, blinds) +
-    sash(mid + 6, top, 102, sill - top, blinds) +
-    [mid - 132, mid + 116].map((x) => inset(x, top + 22, 14, sill - top - 34) + strip(x - 3, top + 4, 20, 9, PANEL)).join("") +
-    course(sill, 11, 8, PANEL) +
-    inset(mid - 116, panelTop, 232, panelBottom - panelTop) +
-    diamond(mid, midPanel + 3, 62, (panelBottom - panelTop) / 2 + 2, SHADE) +
-    diamond(mid, midPanel, 60, (panelBottom - panelTop) / 2, DARK) +
-    diamond(mid, midPanel, 30, (panelBottom - panelTop) / 4, RED)
+    onSide(1, 0, 1, top - 30, panelBottom + 14, SHADE) +
+    sash(mid - 110, top, 98, sill - top, blinds) +
+    sash(mid + 12, top, 98, sill - top, blinds) +
+    inset(mid - 6, top + 14, 12, sill - top - 24) +
+    [mid - 142, mid + 114].map((x) => inset(x + 4, top + 14, 20, sill - top - 24) + strip(x, top - 4, 28, 8, PANEL)).join("") +
+    line(`M${mid - 144} ${top - 24}V${panelBottom + 10}`, LIGHT, 1.6, 'opacity=".6"') +
+    wrap(sill, 3, sill + 5, 9, PANEL) + wrap(sill + 5, 9, sill + 11, 9, TRIM) + wrap(sill + 11, 9, sill + 18, 2, DARK) + wrapLight(sill, 3) +
+    inset(mid - 118, panelTop, 236, half * 2) +
+    diamond(mid, midPanel + 4, gem + 3, half + 4, SHADE) +
+    diamond(mid, midPanel, gem, half + 3, TRIM) +
+    line(`M${mid - gem} ${midPanel}L${mid} ${midPanel - half - 3}L${mid + gem} ${midPanel}`, LIGHT, 2) +
+    diamond(mid, midPanel, gem * 0.5, half * 0.52, DARK) +
+    diamond(mid, midPanel + 1.5, gem * 0.44, half * 0.45, RED)
   );
 };
 
 const bay =
   // its shadow on the bricks
-  poly([[1536, -800], [1572, -786], [1572, 6], [1536, 30]], "#000", 'opacity=".28"') +
-  bayFloor(-742, -522, -486, -424, 0.95) +
-  course(-410, 12, 6, TRIM) +
-  course(-396, 6, 3, RED) +
-  course(-388, 16, 10, PANEL) +
-  bayFloor(-346, -122, -88, -10, 0.55) +
-  course(-1, 14, 14, PANEL) +
-  poly([[1176, 13], [1448, 13], [1548, 44], [1548, 54], [1076, 54], [1076, 44]], DARK) +
-  // the bay's own little roof
-  course(-800, 26, 6, TRIM) +
-  course(-776, 8, 4, RED) +
-  course(-822, 20, 30, PANEL) +
-  course(-838, 14, 50, TRIM) +
-  beads(1180, 1446, -772) +
-  line("M1452-771L1532-744M1172-771L1092-744", RED_LIGHT, 4.8, 'stroke-linecap="round" stroke-dasharray="0 9"');
+  poly([[1536, -806], [1580, -776], [1580, 6], [1536, 30]], "#000", 'opacity=".28"') +
+  bayFloor(-742, -522, -486, -424, 0.95, 46) +
+  // the belt between the floors
+  wrap(-414, 2, -406, 10, PANEL) + wrap(-406, 10, -398, 10, TRIM) + wrap(-398, 10, -390, 5, DARK) + wrap(-390, 5, -376, 5, TRIM) +
+  wrapLight(-414, 2) + wrapLight(-390, 5) +
+  bayFloor(-346, -122, -88, -10, 0.55, 64) +
+  poly([[1166, 20], [1458, 20], [1548, 50], [1548, 60], [1076, 60], [1076, 50]], DARK) +
+  wrap(-1, 2, 5, 11, PANEL) + wrap(5, 11, 13, 11, TRIM) + wrap(13, 11, 22, 2, DARK) + wrapLight(-1, 2) +
+  // the bay's own little roof, stepping out over it
+  wrap(-846, 46, -838, 46, PANEL) + wrap(-838, 46, -826, 38, TRIM) + wrap(-826, 38, -820, 38, PANEL) + wrap(-820, 38, -806, 20, DARK) +
+  wrap(-806, 20, -800, 20, PANEL) + wrap(-800, 20, -788, 4, DARK) + wrap(-788, 4, -766, 1, TRIM) +
+  wrapLight(-846, 46) + wrapLight(-826, 38) + wrapLight(-806, 20) +
+  beads(1174, 1452, -781) +
+  line("M1462-778L1532-754M1162-778L1092-754", RED_LIGHT, 4.8, 'stroke-linecap="round" stroke-dasharray="0 9"');
 
 // ---------------------------------------------------------------- the roofline
 
@@ -134,23 +159,26 @@ const star = (x: number, y: number, r: number) =>
 const medallion = (x: number, y: number) =>
   `<ellipse cx="${x}" cy="${y + 3}" rx="44" ry="10" fill="${SHADE}"/>` +
   `<ellipse cx="${x - 28}" cy="${y}" rx="17" ry="9" fill="${LIGHT}"/><ellipse cx="${x + 28}" cy="${y}" rx="17" ry="9" fill="${LIGHT}"/>` +
-  `<circle cx="${x}" cy="${y}" r="23" fill="${LIGHT}"/><circle cx="${x}" cy="${y}" r="17" fill="${DARK}"/>` +
+  `<circle cx="${x}" cy="${y}" r="23" fill="${LIGHT}"/><circle cx="${x}" cy="${y}" r="18" fill="${TRIM}"/><circle cx="${x}" cy="${y}" r="18" fill="none" stroke="${SHADE}" stroke-width="3"/>` +
   star(x, y, 15);
 const bracket = (x: number) =>
   box(x - 6, -972, 34, 104, SHADE) +
   `<path d="M${x - 14}-976h28v34q-1 18-6 24v42q-8 12-16 0v-42q-5-6-6-24z" fill="${TRIM}"/>` +
+  times(4, (i) => box(x - 7, -912 + i * 9, 14, 3, SHADE)) +
   `<path d="M${x - 14}-976h7v34q0 16 2 24v44l-3-2v-42q-5-6-6-24z" fill="${LIGHT}"/>` +
   `<circle cx="${x}" cy="-946" r="6" fill="${DARK}"/>` +
-  box(x - 20, -984, 40, 11, PANEL);
+  box(x - 16, -976, 32, 6, DARK) + box(x - 20, -984, 40, 9, PANEL) + box(x - 20, -984, 40, 2, LIGHT) +
+  box(x - 9, -872, 18, 7, PANEL);
 const roofline =
   box(940, -982, 970, 118, TRIM) +
   box(940, -982, 970, 40, SHADE) +
   line("M984-938H1900", DARK, 9, 'stroke-dasharray="10 9"') +
-  [1094, 1322, 1550, 1764].map((x, i) => inset(x - (i === 3 ? 78 : 88), -924, i === 3 ? 156 : 176, 48, DARK) + medallion(x, -900)).join("") +
+  [1094, 1322, 1550, 1764].map((x, i) => inset(x - (i === 3 ? 78 : 88), -924, i === 3 ? 156 : 176, 48, TRIM) + medallion(x, -900)).join("") +
   strip(940, -872, 972, 14, PANEL) +
   [980, 1208, 1436, 1664, 1862, 1894].map(bracket).join("") +
   box(940, -996, 988, 16, DARK) +
   poly([[940, -1024], [1946, -1024], [1930, -994], [940, -994]], TRIM) +
+  box(940, -1010, 1000, 3, SHADE) + box(940, -1002, 995, 2, PANEL) +
   box(940, -1024, 1006, 8, LIGHT);
 
 // ---------------------------------------------------------------- street level
@@ -177,8 +205,8 @@ export const windowFrame =
 const doubleDoors =
   box(1604, 50, 252, 454, TRIM) +
   inset(1616, 62, 228, 132) +
-  `<circle cx="1730" cy="131" r="60" fill="${SHADE}"/><circle cx="1730" cy="127" r="60" fill="${DARK}"/><circle cx="1730" cy="127" r="48" fill="${PANEL}"/>` +
-  strip(1610, 198, 240, 9, RED) +
+  `<circle cx="1731" cy="131" r="64" fill="${SHADE}"/><circle cx="1730" cy="128" r="64" fill="${TRIM}"/><circle cx="1730" cy="128" r="62.5" fill="none" stroke="${LIGHT}" stroke-width="2"/><circle cx="1730" cy="128" r="53" fill="${SHADE}"/><circle cx="1730" cy="129.5" r="52" fill="${PANEL}"/>` +
+  strip(1610, 198, 240, 9, TRIM) + beads(1616, 1846, 203, 7, 2) +
   box(1626, 214, 208, 284, DARK) +
   [1632, 1732].map((x) =>
     box(x, 220, 96, 278, TRIM) + box(x + 17, 244, 62, 186, DARK) + box(x + 21, 248, 54, 178, GLASS) +
@@ -405,69 +433,119 @@ export const tree = (() => {
   return `<ellipse cx="562" cy="582" rx="74" ry="12" fill="#3a302a"/>` + limbs.join("");
 })();
 
-/** A black 2012 4Runner on bronze wheels. Front bumper at 0, rear at 830, tires on y = 0. */
+/**
+ * A black 2012 4Runner Limited on bronze wheels, seen from the driver's side.
+ * Traced from a side photo, then checked against the published size: 109.8in
+ * between the wheels (480 here), 189.9in long, about 71.5in tall.
+ * Front bumper at 0, rear at 830, tires on y = 0.
+ */
 export const truck = (() => {
-  const body = "#13171a";
-  const sheen = "#2c363b";
-  const bright = "#55656d";
-  const chrome = "#c3cccb";
-  const trim = "#090b0c";
+  const body = "#111517";
+  const low = "#1c2326";
+  const sheen = "#2d383d";
+  const bright = "#566770";
+  const chrome = "#c6cfcd";
+  const seam = "#050708";
+  const glass = "#222e34";
+  // paths are written as "x height"; this evens out the photo's perspective
+  const at = (d: string) =>
+    `M${d}`.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, h) => `${n(+x < 155 ? 155 - (155 - +x) * 1.06 : +x)} ${n(-h * 0.92)}`);
+  const fill = (d: string, color: string, extra = "") => `<path d="${at(d)}" fill="${color}" ${extra}/>`;
+  const rule = (d: string, color: string, width: number, extra = "") => line(at(d), color, width, `stroke-linecap="round" stroke-linejoin="round" ${extra}`);
+
   const wheel = (x: number) =>
-    // all-terrain tire: chunky tread, then the sidewall
-    `<circle cx="${x}" cy="-72" r="69" fill="#0b0d0e" stroke="#0b0d0e" stroke-width="6" stroke-dasharray="8.5 3.5"/>` +
-    `<circle cx="${x}" cy="-72" r="65" fill="#191d1f"/><circle cx="${x}" cy="-72" r="57" fill="none" stroke="#2b3134" stroke-width="3" stroke-dasharray="26 9"/>` +
-    // the wheel: a ring of short slots around a deep center
-    `<circle cx="${x}" cy="-72" r="46" fill="#4b382e"/><circle cx="${x}" cy="-72" r="43" fill="#775a4a"/>` +
-    times(20, (i) => `<rect x="${x - 2.7}" y="-111" width="5.4" height="12.5" rx="2.4" fill="#1b1614" transform="rotate(${i * 18} ${x} -72)"/>`) +
-    `<circle cx="${x}" cy="-72" r="24" fill="#5a4338"/><path d="M${x - 24}-72a24 24 0 0 1 48 0a24 19 0 0 0-48 0z" fill="#47342a"/>` +
-    times(6, (i) => `<circle cx="${x}" cy="-87" r="2.6" fill="#221a16" transform="rotate(${i * 60 + 30} ${x} -72)"/>`) +
-    `<circle cx="${x}" cy="-72" r="9.5" fill="#775a4a"/><circle cx="${x}" cy="-71" r="7" fill="#5b4437"/>` +
-    `<path d="M${x - 40}-88a43 43 0 0 1 32-26" fill="none" stroke="#a98468" stroke-width="3" stroke-linecap="round"/>`;
-  // squared-off wheel openings with a flare around them
-  const arch = (x: number) =>
-    `<path d="M${x - 104}-62L${x - 92}-118Q${x - 82}-156 ${x - 46}-162L${x + 40}-164Q${x + 72}-162 ${x + 86}-130L${x + 112}-62z" fill="${sheen}"/>` +
-    `<path d="M${x - 104}-62L${x - 92}-118Q${x - 82}-156 ${x - 46}-162L${x + 40}-164Q${x + 72}-162 ${x + 86}-130L${x + 89}-124Q${x + 70}-155 ${x + 40}-157L${x - 46}-155Q${x - 76}-150 ${x - 85}-114L${x - 96}-62z" fill="${bright}"/>` +
-    `<path d="M${x - 88}-50L${x - 78}-110Q${x - 70}-142 ${x - 42}-147L${x + 36}-149Q${x + 60}-147 ${x + 72}-122L${x + 92}-50z" fill="#050607"/>`;
+    // all-terrain tire: shoulder blocks, sidewall, a hint of raised lettering
+    `<circle cx="${x}" cy="-69" r="66" fill="#0a0c0d" stroke="#0a0c0d" stroke-width="6" stroke-dasharray="7.4 2.9"/>` +
+    `<circle cx="${x}" cy="-69" r="61" fill="none" stroke="#24292b" stroke-width="5" stroke-dasharray="3.4 5"/>` +
+    `<circle cx="${x}" cy="-69" r="58" fill="#191d1f"/>` +
+    `<circle cx="${x}" cy="-69" r="50.5" fill="none" stroke="#2c3235" stroke-width="5" stroke-dasharray="3.2 1.8 2 1.8 3.6 1.8 2.6 2 3 1.6"  stroke-dashoffset="4" opacity=".8"/>` +
+    // the wheel: a plain rim, a ring of slots open to the brake, a deep dish
+    `<circle cx="${x}" cy="-69" r="43" fill="#0c0d0e"/><circle cx="${x}" cy="-69" r="41.5" fill="#4a382e"/><circle cx="${x}" cy="-69" r="40" fill="#765b4b"/>` +
+    times(20, (i) => `<path d="M${x - 3.5}-105.5h7l-1.2 11q-2.3 3.4-4.6 0z" fill="#121010" transform="rotate(${i * 18} ${x} -69)"/>`) +
+    `<circle cx="${x}" cy="-69" r="21.5" fill="#8b6d5a"/><circle cx="${x}" cy="-69" r="20" fill="#513d33"/>` +
+    `<path d="M${x - 19}-63a20 20 0 0 0 38 0a24 24 0 0 1-38 0z" fill="#8b6d5a"/>` +
+    times(6, (i) => `<circle cx="${x}" cy="-82.5" r="2.5" fill="#15100e" transform="rotate(${i * 60 + 30} ${x} -69)"/>`) +
+    `<circle cx="${x}" cy="-69" r="9" fill="#2a201b"/><circle cx="${x}" cy="-70" r="8.2" fill="#6b5244"/>` +
+    `<path d="M${x - 37}-84a40 40 0 0 1 30-24" fill="none" stroke="#b08c72" stroke-width="2.4" stroke-linecap="round"/>`;
+
   return (
-    `<ellipse cx="415" cy="2" rx="425" ry="15" fill="#10181b" opacity=".6"/>` +
-    box(90, -84, 610, 34, "#050607") +
-    // body: long flat hood, upright cabin, square tail
-    `<path d="M8-88L4-112L2-150Q2-176 14-200Q20-212 42-217Q120-238 204-246L304-304Q318-313 344-314L730-311Q774-309 790-298L822-222Q829-206 828-180L824-96Q822-82 806-78L738-68H92L30-64Q14-68 8-88z" fill="${body}"/>` +
-    // light along the hood, the fender, the shoulder and the roof edge
-    `<path d="M20-206Q26-212 44-216Q122-237 205-245L262-240Q240-232 200-231Q110-226 24-198z" fill="${bright}"/>` +
-    `<path d="M74-190Q170-212 262-208L820-204L826-190L262-194Q160-196 72-176z" fill="${sheen}"/>` +
-    `<path d="M306-303Q320-312 344-313L730-310Q772-308 788-297L770-300Q600-304 344-304Q322-304 306-296z" fill="${bright}"/>` +
-    `<path d="M282-150L462-146V-104L276-108zM478-146L560-148L536-104H478z" fill="${sheen}" opacity=".75"/>` +
-    // spoiler
-    `<path d="M744-309Q788-309 806-300L812-290L782-292z" fill="#262f33"/>` +
-    // windshield edge and glass, tinted dark
-    `<path d="M210-245L306-300L316-300L262-240z" fill="#4f626b"/>` +
-    `<path d="M270-229L310-284Q318-295 336-296H452Q458-296 458-289L462-229z" fill="#27343a"/>` +
-    `<path d="M487-229V-289Q487-296 494-296H590Q600-296 605-287L632-229z" fill="#232f35"/>` +
-    `<path d="M692-233Q684-233 681-240L648-287Q643-296 654-296H738Q748-296 753-288L783-243Q788-233 776-233z" fill="#202b30"/>` +
-    `<path d="M300-229L358-296H400L342-229zM487-262L518-296H548L490-229H487zM668-258L700-296H722L684-240z" fill="#6d838d" opacity=".5"/>` +
-    box(597, -296, 6, 67, body, 'transform="rotate(-6 600 -262)"') +
-    `<path d="M268-228H634" stroke="#3b474c" stroke-width="3"/>` +
-    // door gaps
-    line("M262-238Q246-196 254-84M472-300V-84M640-229Q660-190 640-160Q612-146 588-84", trim, 3) +
-    // silver roof rails
-    `<path d="M408-314Q414-329 436-330L716-327Q730-326 738-312H722L712-319L460-321L444-314z" fill="#a9b5b7"/><path d="M412-318Q418-329 436-330L716-327L726-324L440-325z" fill="#dbe2e0"/>` +
-    // antenna, mirror
-    line("M196-246L190-318", "#0c0f10", 2.4) +
-    `<path d="M272-236Q270-262 292-264L312-262Q320-260 319-246L316-230Q296-224 276-230z" fill="#0c0f11"/><path d="M276-252Q280-262 294-262L312-260L314-253Q294-256 276-248z" fill="${bright}"/>` + box(280, -243, 18, 6, chrome) +
-    // chrome handles, door strip
-    [424, 604].map((x) => box(x - 4, -196, 44, 15, trim, 'rx="7"') + box(x, -193, 36, 7, chrome, 'rx="3.5"')).join("") +
-    `<path d="M258-88L564-88L560-81H258z" fill="${chrome}"/>` +
-    arch(155) + arch(635) +
-    // headlight: clear in front, amber behind
-    `<path d="M14-200Q34-208 72-206L66-182Q54-166 34-163L10-168Q8-186 14-200z" fill="#d9ddd0"/><path d="M42-200L70-203L64-182Q56-172 42-168z" fill="#e0813a"/><path d="M14-198Q34-205 70-204L69-200Q36-202 13-194z" fill="#fff" opacity=".7"/>` +
-    // bumpers
-    `<path d="M3-128L58-122L54-112L4-116z" fill="${sheen}"/><path d="M6-94L48-90L46-85L8-88z" fill="#8f9b9d"/>` +
-    `<path d="M744-122L826-126L825-116L742-112z" fill="${sheen}"/>` +
-    // tail light: red over clear
-    `<path d="M790-218L823-220Q831-206 829-190L789-188z" fill="#b32a30"/><path d="M789-188L829-190L826-166Q814-160 806-164z" fill="#dccfc6"/><path d="M790-216L823-218L825-213L790-210z" fill="#e2666a"/>` +
-    // running board
-    `<path d="M256-68H556Q564-68 562-60L558-50H262Q252-50 252-60z" fill="#0c0f10"/><path d="M268-60H552L548-51H270z" fill="${chrome}"/><path d="M268-60H552L551-57H269z" fill="#f0f3ef"/>` +
+    `<ellipse cx="418" cy="1" rx="424" ry="13" fill="#0c1316" opacity=".65"/>` +
+    // underneath
+    fill("150 92L640 92L640 46L560 40L250 40L150 46z", "#060809") +
+    // the antenna sits on the far fender
+    rule("206 240L200 322", "#0b0f10", 2) +
+    // body
+    fill("12 120L10 165Q10 195 21 210Q30 224 50 232Q75 242 105 247Q150 252 195 253L226 249L298 317Q318 332 360 334Q480 338 680 336L750 332Q772 322 781 304L812 243Q832 238 832 226L826 180L821 165L815 122Q812 101 802 97L722 76L560 72L245 72L72 64Q45 71 32 88L20 100Q12 108 12 120z", body) +
+    // hood: a long flat top with a crease down to the lamp
+    fill("22 211Q30 224 50 232Q75 242 105 247Q150 252 195 253L226 249L246 236Q205 243 160 239Q90 232 34 215z", bright) +
+    fill("70 209Q130 226 246 227L250 217Q150 216 74 199z", sheen) +
+    // windshield edge-on, the pillar, the cowl
+    fill("229 247L299 316Q306 322 316 325L250 238z", "#6b818a") + fill("240 247L300 306L304 312L236 246z", "#a9bcc1", 'opacity=".55"') +
+    fill("196 254L228 250L238 244L206 247z", "#070a0b") +
+    // roof edge catching the sky
+    fill("316 325Q336 333 362 334Q480 338 680 336L750 332L757 327L690 329Q480 331 366 327Q342 325 326 317z", bright) +
+    // spoiler with its underside
+    fill("738 334L752 333L796 328L790 319L772 313L760 322z", "#2b363b") + fill("738 334L752 333L796 328L794 325L750 328z", bright) +
+    // side glass: front door, rear door and its small fixed pane, the wraparound back window
+    fill("258 230Q278 252 296 270L324 300Q336 314 356 315L450 319L444 235L262 231z", seam) +
+    fill("272 235Q286 254 300 270L327 299Q338 311 356 312L447 315.500L441 237z", glass) +
+    fill("475 235L474 319L582 317Q592 316 597 306L632 238z", seam) +
+    fill("479 238L478 316L577 314Q582 314 582 309L583 240z", glass) + fill("589 240L588 311Q592 309 595 303L626 241z", glass) +
+    fill("640 318Q644 323 654 322L738 320Q752 319 759 309L791 262Q797 247 780 246L700 243Q692 243 687 250z", seam) +
+    fill("645 317Q648 319 655 319L737 317Q750 316 756 307L787 261Q791 250 779 249L701 246Q694 246 690 252z", glass) +
+    fill("300 236L358 312L396 314L340 237zM479 268L512 315L540 315L482 238L479 238zM694 247L730 317L752 312L716 247z", "#6d858f", 'opacity=".42"') +
+    // chrome-free belt line, and the light that runs along the shoulder
+    rule("262 232L446 235M474 236L636 240", "#3d4a50", 2.4) +
+    fill("254 224L640 231L812 240L829 235L830 226L640 218L254 211z", sheen) +
+    fill("254 224L640 231L812 240L829 235L829 232L640 226.500L254 219z", bright, 'opacity=".7"') +
+    // street reflected in the doors
+    fill("262 178L452 182L460 172L548 174L566 158L574 140L262 134z", low) +
+    fill("262 178L452 182L460 172L548 174L566 158L568 153L546 166L458 164L450 174L262 170z", sheen, 'opacity=".8"') +
+    rule("268 112L556 115", sheen, 2) +
+    // seams: front door, middle, the back door following the wheel opening
+    rule("258 231Q252 222 253 200L254 120L262 90", seam, 2.6) + rule("463 326L461 236L457 160L456 90", seam, 2.6) +
+    rule("600 322Q612 312 620 296L642 242Q650 224 650 206L648 176", seam, 2.6) +
+    // fuel door
+    `<rect x="700" y="-206" width="34" height="30" rx="5" fill="none" stroke="${seam}" stroke-width="2"/><path d="M702-175h30" stroke="${sheen}" stroke-width="1.6"/>` +
+    // handles: chrome bar over a dark cup, key lock on the front one
+    [[408, 201], [580, 205]].map(([x, h], i) =>
+      `<ellipse cx="${x + 24}" cy="${n(-h * 0.92)}" rx="25" ry="8.500" fill="${seam}"/><path d="M${x + 6} ${n(-h * 0.92 + 8)}q18 4 36 0" stroke="${sheen}" stroke-width="1.6" fill="none"/>` +
+      `<rect x="${x}" y="${n(-h * 0.92 - 4.5)}" width="48" height="7.500" rx="3.700" fill="${chrome}"/><rect x="${x + 2}" y="${n(-h * 0.92 - 4)}" width="44" height="2.500" rx="1.200" fill="#fff" opacity=".7"/>` +
+      (i ? "" : `<circle cx="${x + 42}" cy="${n(-h * 0.92 - 0.8)}" r="1.900" fill="#6f7a7a"/>`)).join("") +
+    // lower body, sill and the chrome strip along the doors
+    fill("254 82L566 82L562 72L250 72z", low) + fill("262 90L452 91L452 87L262 86zM460 91L556 92L555 88L460 87z", chrome) +
+    // wheel openings, then the wide squared flares
+    fill("72 64L80 100L92 135Q100 154 120 159L155 163L196 161Q212 158 220 142L243 92L246 60z", "#040506") +
+    fill("556 60L566 92L588 132Q600 154 616 160L640 164L700 164Q720 162 727 148L734 122L732 80L690 70z", "#040506") +
+    fill("70 98L79 128Q86 160 104 170Q120 176 150 177L198 176Q220 174 230 158L254 112L262 84L246 72L240 92L217 140Q208 157 194 159L155 161L121 157Q102 152 94 134L82 98L76 84z", sheen) +
+    fill("79 128Q86 160 104 170Q120 176 150 177L198 176Q220 174 230 158L254 112L250 112L226 154Q216 168 197 170L150 171Q122 170 108 164Q92 156 84 128z", bright) +
+    fill("552 84L562 102L580 138Q594 168 612 176Q622 180 642 180L712 180Q732 179 740 162L746 140L742 138L736 118L727 146Q719 160 700 161L640 161L618 157Q602 151 590 130L568 92L562 74z", sheen) +
+    fill("562 102L580 138Q594 168 612 176Q622 180 642 180L712 180Q732 179 740 162L746 140L741 140L734 158Q728 172 711 173L642 173Q624 173 615 169Q600 162 586 136L566 102z", bright) +
+    // headlamp: clear on top, amber low at the back
+    fill("22 208Q44 214 71 213L68 196Q62 180 50 172L26 177Q19 192 22 208z", "#cfd3c4") +
+    fill("23 207Q44 213 70 212L69 205Q46 206 23 200z", "#f3f3e6") +
+    fill("40 200Q54 203 67 201L66 194Q60 181 50 174L38 177Q35 190 40 200z", "#dd7430") + fill("40 200Q54 203 67 201L66 196Q52 197 39 194z", "#f0a05c") +
+    rule("24 176L50 171Q63 180 69 197", seam, 2) +
+    // front bumper: fog lamp seen from the side, chrome trim, chin
+    fill("10 158L19 154Q28 138 29 122L20 116L12 122z", low) + fill("14 146L21 142L26 126L17 124z", chrome) +
+    fill("34 111L64 108L62 103L38 105z", chrome) + rule("30 116Q36 140 72 150", seam, 2) + rule("22 100Q40 96 70 92", sheen, 2) +
+    // rear bumper, its crease and the seam above it
+    rule("748 142L818 146", seam, 2.4) + fill("744 124L814 131L813 125L744 117z", sheen) + fill("738 82L800 98L806 100L738 88z", low) +
+    // tail lamp: red over clear, wrapping round
+    fill("786 236L826 236Q833 234 832 226L829 206L794 207Q786 220 786 236z", "#a8242b") +
+    fill("787 234L826 234L829 226L788 226z", "#dd5a5c") + rule("790 217L830 217", "#7c161d", 1.6) +
+    fill("794 207L829 206L826 182L820 179Q804 190 794 207z", "#d8cfc4") + fill("797 204L828 203L827 197L801 198z", "#fff", 'opacity=".6"') +
+    // raised silver roof rail on wide feet
+    fill("438 335Q452 348 470 348L716 347Q732 346 746 332L722 334L708 338L496 339L478 336z", "#98a5a8") +
+    fill("438 335Q452 348 470 348L716 347L730 343L472 344Q458 343 446 336z", "#e2e8e5") +
+    // mirror with its turn signal
+    fill("270 244Q268 264 288 265L308 262Q317 259 316 248L313 233Q296 228 276 232z", "#0a0d0f") + fill("273 252Q276 264 290 264L308 261L311 254Q292 257 273 250z", bright) +
+    fill("288 248L312 249L311 242L289 242z", chrome) + fill("262 231L276 236L280 230L262 229z", seam) +
+    // running board: black tread, polished edge, rounded ends
+    `<rect x="258" y="-57" width="300" height="16" rx="7" fill="#0b0e10"/><rect x="262" y="-57" width="292" height="3.500" rx="1.700" fill="${sheen}"/>` +
+    `<rect x="276" y="-50" width="264" height="8" fill="${chrome}"/><rect x="276" y="-50" width="264" height="2.500" fill="#f4f7f4"/><rect x="276" y="-44" width="264" height="2" fill="#7f8b8b"/>` +
+    // the badge on the back pillar
+    `<text x="655" y="-222" font-size="9.500" font-style="italic" font-weight="700" letter-spacing=".4" textLength="33" lengthAdjust="spacingAndGlyphs" fill="${chrome}">LIMITED</text>` +
     wheel(155) + wheel(635)
   );
 })();
