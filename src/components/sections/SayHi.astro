@@ -202,7 +202,12 @@ import { interests } from "../../data/interests";
 </style>
 
 <script>
+  import { initBotId } from "botid/client/core";
   import { site } from "../../lib/site";
+
+  initBotId({
+    protect: [{ path: "/api/say-hi", method: "POST", advancedOptions: { checkLevel: "basic" } }],
+  });
 
   const form = document.querySelector<HTMLFormElement>("[data-form]");
 

@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getSecret } from "astro:env/server";
+import { checkBotId } from "botid/server";
 import { site } from "../../lib/site";
 import { interests } from "../../data/interests";
 
@@ -7,6 +8,22 @@ import { interests } from "../../data/interests";
 export const prerender = false;
 
 const looksLikeEmail = /^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/;
+
+/** Real notes rarely have links. Spam nearly always does. */
+const maxLinks = 2;
+
+/** Vercel's bot check. If the check itself breaks, let the note through. */
+async function isBot(request: Request) {
+  try {
+    const verdict = await checkBotId({
+      advancedOptions: { checkLevel: "basic", headers: Object.fromEntries(request.headers) },
+    });
+    return verdict.isBot;
+  } catch (error) {
+    console.error("say-hi: bot check failed", error instanceof Error ? error.message : "");
+    return false;
+  }
+}
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   const wantsJson = request.headers.get("accept")?.includes("application/json") ?? false;
@@ -31,6 +48,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   // A field people can't see. Only bots fill it in, so let them think it worked.
   if (text("website", 200)) return done();
 
+  if (await isBot(request)) {
+    console.warn("say-hi: blocked by the bot check");
+    return fail(403, `We couldn’t tell if you’re a person. Please write to ${site.email} instead.`);
+  }
+
   const name = text("name", 80).replace(/\s+/g, " ");
   const email = text("email", 200);
   const interest = interests.find((option) => option === text("interest", 80));
@@ -38,6 +60,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
   if (!name) return fail(400, "Please add your name.");
   if (!looksLikeEmail.test(email)) return fail(400, "Please check your email address.");
+
+  const links = `${name} ${message}`.match(/https?:\/\/|www\./gi)?.length ?? 0;
+  if (links > maxLinks) return fail(400, "That’s a lot of links. Please take some out and try again.");
 
   const sorry = `Sorry, that didn’t send. Please try again, or write to ${site.email}.`;
   const key = getSecret("RESEND_API_KEY");
