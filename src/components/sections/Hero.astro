@@ -13,7 +13,7 @@ import Storefront from "../ui/Storefront.astro";
 
 <style>
   .hero {
-    --scene-h: min(151vw, 860px);
+    --scene-h: min(178vw, 1000px);
     position: relative;
     overflow: hidden;
     border-bottom: var(--line);
@@ -39,15 +39,21 @@ import Storefront from "../ui/Storefront.astro";
     line-height: 1.45;
   }
 
+  /* Room on the street for the truck */
+  .hero-building {
+    padding-bottom: calc(var(--scene-h) * 0.086);
+  }
+
   /* The building runs off the left edge; the words sit in the sky past its corner */
   @media (min-width: 1000px) {
     .hero {
-      --scene-h: clamp(740px, 62vw, 1080px);
+      --scene-h: clamp(760px, 63vw, 1100px);
       padding-top: 84px;
     }
 
     .hero-building {
       margin-right: 45%;
+      padding-bottom: 0;
     }
 
     .hero-words {
@@ -56,7 +62,7 @@ import Storefront from "../ui/Storefront.astro";
       left: 55%;
       top: 84px;
       right: 0;
-      height: calc(var(--scene-h) * 0.86);
+      height: calc(var(--scene-h) * 0.6);
       display: flex;
       flex-direction: column;
       justify-content: center;
