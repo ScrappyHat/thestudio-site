@@ -12,6 +12,12 @@ const looksLikeEmail = /^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/;
 /** Real notes rarely have links. Spam nearly always does. */
 const maxLinks = 2;
 
+/** The public Studio address, plus any in SAY_HI_COPY_TO (comma separated, kept out of this repo). */
+function recipients() {
+  const copies = (getSecret("SAY_HI_COPY_TO") ?? "").split(",").map((address) => address.trim());
+  return [...new Set([site.email, ...copies.filter((address) => looksLikeEmail.test(address))])];
+}
+
 /** Vercel's bot check. If the check itself breaks, let the note through. */
 async function isBot(request: Request) {
   try {
@@ -77,7 +83,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
         from: "The Studio website <hello@thestudiowalnuthills.com>",
-        to: [site.email],
+        to: recipients(),
         reply_to: [email],
         subject: `${name} said hi`,
         text: [
