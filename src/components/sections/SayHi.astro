@@ -17,11 +17,11 @@ import { interests } from "../../data/interests";
       <form action="/api/say-hi" method="post" data-form>
         <div class="field half">
           <label for="hi-name">Your name</label>
-          <input id="hi-name" type="text" name="name" autocomplete="name" maxlength="80" required />
+          <input id="hi-name" type="text" name="name" autocomplete="name" placeholder="First and last name" maxlength="80" required />
         </div>
         <div class="field half">
           <label for="hi-email">Email</label>
-          <input id="hi-email" type="email" name="email" autocomplete="email" maxlength="200" required />
+          <input id="hi-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="200" required />
         </div>
         <div class="field">
           <label for="hi-interest">What sounds good?</label>
@@ -32,7 +32,7 @@ import { interests } from "../../data/interests";
         </div>
         <div class="field">
           <label for="hi-message">Anything else? (optional)</label>
-          <textarea id="hi-message" name="message" rows="4" maxlength="2000"></textarea>
+          <textarea id="hi-message" name="message" placeholder="What you’re working on, questions, whatever" rows="4" maxlength="2000"></textarea>
         </div>
         <div class="website" aria-hidden="true">
           <label for="hi-website">Leave this empty</label>
@@ -45,6 +45,7 @@ import { interests } from "../../data/interests";
       <div class="sent" data-sent tabindex="-1" hidden>
         <h3>Got it, thanks.</h3>
         <p>Your note is on its way. We’ll write you back.</p>
+        <button type="button" class="sign-button" data-again>Send another</button>
       </div>
     </div>
   </div>
@@ -120,6 +121,16 @@ import { interests } from "../../data/interests";
     font: inherit;
   }
 
+  ::placeholder,
+  select:has(option[value=""]:checked) {
+    color: color-mix(in srgb, var(--text) 70%, var(--surface));
+    opacity: 1;
+  }
+
+  select option {
+    color: var(--text);
+  }
+
   select {
     appearance: none;
     padding-right: 40px;
@@ -166,6 +177,10 @@ import { interests } from "../../data/interests";
 
   .sent p {
     font-size: var(--text-lg);
+  }
+
+  .sent .sign-button {
+    margin-top: 26px;
   }
 
   .note .sign-button {
@@ -217,6 +232,13 @@ import { interests } from "../../data/interests";
     const sent = document.querySelector<HTMLElement>("[data-sent]")!;
     const sorry = `Sorry, that didn’t send. Please try again, or write to ${site.email}.`;
     let sending = false;
+
+    sent.querySelector("[data-again]")!.addEventListener("click", () => {
+      form.reset();
+      sent.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>("[name=name]")!.focus();
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();

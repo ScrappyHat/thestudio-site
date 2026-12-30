@@ -1,8 +1,8 @@
 ---
 import { site } from "../../lib/site";
 
-const mapsHref =
-  "https://www.google.com/maps/search/?api=1&query=705+East+McMillan+St+Unit+1+Cincinnati+OH+45206";
+const mapEmbed =
+  "https://www.google.com/maps?q=705+East+McMillan+Street,+Cincinnati,+OH+45206&z=16&output=embed";
 ---
 
 <section id="find-us" class="find-us">
@@ -13,7 +13,13 @@ const mapsHref =
         {site.address.street}<br />
         {site.address.city}, {site.address.state} {site.address.zip}
       </address>
-      <a class="sign-button" href={mapsHref}>Open in Google Maps</a>
+      <iframe
+        class="map"
+        src={mapEmbed}
+        title="Map showing 705 East McMillan Street"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
     </div>
     <div class="invite">
       <h3>Give us a heads up first</h3>
@@ -41,6 +47,15 @@ const mapsHref =
     margin: 16px 0 26px;
     font-style: normal;
     font-size: var(--text-lg);
+  }
+
+  .map {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: var(--line);
+    border-radius: 6px;
+    background: var(--surface);
   }
 
   h3 {
